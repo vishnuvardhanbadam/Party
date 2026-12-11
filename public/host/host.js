@@ -16,9 +16,15 @@
   const practice = JJ.practice(send, showToast, render);
   const scenes = JJ.sceneControls(send, render);
   const access = JJ.hostAccess(stage,send);
-  const deck=JJ.createDeck(send);
-  const phone=JJ.hostPhone({H,send,practice,scenes,render});
-  const music=JJ.hostMusic(send,phone.open,deck.test);
+  const deck=JJ.createDeck(send,()=>{
+    if (H.st) syncMusic(H.st);
+    phone.sync();
+  });
+  const phone=JJ.hostPhone({H,send,practice,scenes,render,deck});
+  const music=JJ.hostMusic(send,phone.open,deck.test,deck.expand);
+  function syncMusic(s){
+    music(s.songs || [],{...s.playback,expanded:deck.expanded},s.toast,s.room);
+  }
   function nav(action = '') {
     const util = (action, glyph, title) => `<button class="util" data-host="${action}" title="${title}" aria-label="${title}">${icon(glyph)}</button>`;
     return `<header class="mast">${JJ.brand(H.info?.title)}
@@ -149,7 +155,7 @@
     }
   });
   document.addEventListener('keydown', (e) => {
-    if (!access.ready || document.querySelector('.music-panel[open]')) return;
+    if (!access.ready || deck.expanded || document.querySelector('.music-panel[open]')) return;
     if (e.target.tagName === 'INPUT') { if (e.key === 'Enter' && e.target.id === 'say') send({ t: 'hostInput', type: 'say', text: e.target.value }); return; }
     if (H.st?.mode === 'lobby' && scenes.key(e)) { e.preventDefault(); return; }
     if (H.st && H.st.mode === 'picking') {
@@ -176,7 +182,8 @@
         if(['phoneCode','phoneStatus','phoneAction'].includes(m.t))return phone.message(m);
         if(m.t==='deck')return deck(m);
         if (m.t === 's') {
-          music(m.songs || [],m.playback,m.toast,m.room);
+          if (m.mode==='game' && H.st?.mode!=='game') deck.expand(false);
+          syncMusic(m);
           // Older running rooms can still advertise the retired game until restart.
           m.games = m.games.filter(g => g.id !== 'crush');
           m.games.sort((a,b) => JJ.order.indexOf(a.id) - JJ.order.indexOf(b.id));
@@ -188,7 +195,7 @@
         else if (m.t === 'g' && H.st && HG[H.st.gameId] && HG[H.st.gameId].onEvent) HG[H.st.gameId].onEvent(m);
       },
       close() {
-        phone.close(); access.close(); music(null); deck(null); H.st = null; if(H.info?.online) H.info=null;
+        H.st = null; phone.close(); access.close(); music(null); deck(null); if(H.info?.online) H.info=null;
         document.querySelector('.scene-picker')?.close();
         document.body.dataset.mode='signin';
         stage.replaceChildren(); dock.replaceChildren(); render();

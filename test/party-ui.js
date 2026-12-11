@@ -4,7 +4,7 @@ const fs=require('fs');
 const vm=require('vm');
 const nodes={},players=[];
 function element(){
-  return {append(){},replaceChildren(){},querySelector(name){return nodes[name] ||= element();}};
+  return {classList:{toggle(){}},append(){},replaceChildren(){},querySelector(name){return nodes[name] ||= element();}};
 }
 class Player {
   constructor(el,opts){this.opts=opts;this.events=opts.events;players.push(this);}
@@ -16,7 +16,7 @@ class Player {
 }
 const env=vm.createContext({
   location:{search:'',origin:'http://localhost:3000'},YT:{Player},JJ:{},
-  document:{createElement:element,body:element(),querySelector:()=>null},
+  document:{createElement:element,body:element(),querySelector:()=>null,addEventListener(){}},
   setTimeout,clearTimeout,requestAnimationFrame(){}
 });
 env.window=env;
@@ -54,6 +54,15 @@ async function check(){
   nodes.button.onclick();assert.ok(first.unmuted);
   first.events.onStateChange({data:1});
   assert.equal(reports.at(-1).event,'playing');
+  nodes['[data-expand]'].onclick();
+  assert.equal(deck.expanded,true);
+  assert.equal(players.length,1);
+  assert.equal(first.destroyed,undefined);
+  assert.equal(nodes['[data-expand]'].textContent,'Back to party');
+  nodes['[data-expand]'].onclick();
+  assert.equal(deck.expanded,false);
+  deck.expand(true);
+  assert.equal(first.destroyed,undefined);
   await deck({...msg,command:2,paused:true,volume:37});
   assert.equal(first.volume,37);assert.ok(first.paused);
   assert.equal(reports.at(-1).event,'paused');
@@ -62,6 +71,7 @@ async function check(){
   assert.equal(reports.at(-1).event,'ended');
   await deck({...msg,command:4,song:{id:2,title:'Next',video:'12345678901'}});
   assert.ok(first.destroyed);
+  assert.equal(deck.expanded,true);
   const second=players[1];
   second.events.onReady();
   second.events.onError({data:101});
@@ -70,6 +80,7 @@ async function check(){
   assert.equal(reports.at(-1).id,2);
   await deck(null);
   assert.ok(second.destroyed);
+  assert.equal(deck.expanded,false);
   console.log('Podium ties, turn controls and simulated YouTube player events passed');
 }
 check().catch(e=>{console.error(e);process.exitCode=1;});

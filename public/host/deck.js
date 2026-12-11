@@ -13,15 +13,52 @@
     });
     return loading;
   }
-  JJ.createDeck=send=>{
+  JJ.createDeck=(send,onResize=()=>{})=>{
     const section=document.createElement('section');
     section.className='party-player';
     section.hidden=true;
-    section.innerHTML='<header><strong></strong><button type="button" hidden></button><button type="button" data-stop hidden>Stop test</button><button type="button" data-move title="Move player to the other side" aria-label="Move player to the other side">⇆</button></header><div class="video-slot"></div>';
+    section.innerHTML=`<header><strong></strong>
+      <button type="button" hidden></button>
+      <button type="button" data-stop hidden>Stop test</button>
+      <button type="button" data-move title="Move player to the other side" aria-label="Move player to the other side">⇆</button>
+      <button type="button" data-expand>Fullscreen</button>
+    </header><div class="video-slot"></div>`;
     (document.querySelector('#speaker-page')||document.body).append(section);
     const label=section.querySelector('strong'), button=section.querySelector('button'),slot=section.querySelector('.video-slot');
     section.querySelector('[data-move]').onclick=()=>section.classList.toggle('player-left');
     let state, player, ready=false, serial=0, timer,checkTimer;
+    // Resize the existing iframe so playback and the current timestamp survive.
+    const expand=section.querySelector('[data-expand]');
+    let native=false;
+    update.expanded=false;
+    update.expand=(on,localClick=false)=>{
+      if (on===update.expanded || (on && !state?.song)) return;
+      update.expanded=on;
+      section.classList.toggle('song-expanded',on);
+      expand.textContent=on?'Back to party':'Fullscreen';
+      if (on && localClick && document.fullscreenEnabled && !document.fullscreenElement) {
+        // The window-filling layout remains available if fullscreen is denied.
+        section.requestFullscreen().catch(()=>{});
+      } else if (!on && document.fullscreenElement===section) {
+        document.exitFullscreen().catch(()=>{});
+      }
+      onResize();
+    };
+    expand.onclick=()=>update.expand(!update.expanded,true);
+    document.addEventListener('fullscreenchange',()=>{
+      if (document.fullscreenElement===section) {
+        native=true;
+        if (!update.expanded) document.exitFullscreen().catch(()=>{});
+      } else if (native && !section.contains(document.fullscreenElement)) {
+        native=false;
+        update.expand(false);
+      }
+    });
+    document.addEventListener('keydown',e=>{
+      if (!update.expanded || e.key!=='Escape' || document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      update.expand(false);
+    });
     const stop=section.querySelector('[data-stop]');
     stop.onclick=()=>{if(state?.test)update(null);};
     function report(event){
@@ -62,7 +99,7 @@
       player=null;
       slot.replaceChildren();
       section.hidden=!state?.song;
-      if(section.hidden) return;
+      if(section.hidden) return update.expand(false);
       label.textContent=state.song.match||state.song.title;
       button.hidden=true;
       const valid=fn=>e=>{if(serial===generation)fn(e);};

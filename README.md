@@ -71,6 +71,8 @@ With an empty playback queue on the Mac, choose **Songs → Test YouTube audio**
 
 In **Songs**, approve a request to start playback through the visible embedded YouTube player on the host computer. Additional approvals play in approval order. If the browser blocks autoplay, click **Start audio** on the Mac. If a video cannot be embedded, try another link. The host can pause, skip or adjust volume. The game sound button controls game audio separately.
 
+Choose **Fullscreen** on the video or in **Songs** to expand the current song. **Back to party** restores the small player while the song keeps playing. On the paired phone, **Songs → Fill host screen** fills the display’s browser window. For a borderless TV view, put the host page in fullscreen first. Starting a game or finishing the queue restores the party view.
+
 Use **Songs** on the paired phone to approve or decline requests, play, pause, skip, and change music volume. The Mac stays connected to the speakers. If the browser blocks playback, click **Start audio** on the Mac.
 
 ## The games

@@ -1,5 +1,5 @@
 (() => {
-  JJ.hostPhone=({H,send,practice,scenes,render})=>{
+  JJ.hostPhone=({H,send,practice,scenes,render,deck})=>{
     const local=location.protocol==='https:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
     const button=document.createElement('button'),dialog=document.createElement('dialog');
     button.className='phone-link';button.hidden=true;
@@ -48,7 +48,7 @@
       }
       if(!paired)return;
       const {room,scene,mode,gameId,games,players,playback,songs,view,toast}=s;
-      const data={room,scene,mode,gameId,games,players,playback,songs,toast,playInvite,muted:JJ.sound.muted,bots:practice.count,
+      const data={room,scene,mode,gameId,games,players,playback:{...playback,expanded:deck?.expanded},songs,toast,playInvite,muted:JJ.sound.muted,bots:practice.count,
         qr:!document.body.classList.contains('display-only'),selected:games[H.sel]?.id,
         phase:view?.phase,controls:controlsFor(s)};
       const key=JSON.stringify(data);
@@ -107,6 +107,9 @@
         case 'end': if(!idle && a.game===s.gameId)send({t:'end'});break;
         case 'lobby': if(idle)send({t:'lobby'});break;
         case 'resetScores': if(s.mode==='scores')send({t:'resetScores'});break;
+        case 'songSize':
+          if (s.playback?.id && a.id===s.playback.id && typeof a.expanded==='boolean') deck?.expand(a.expanded);
+          break;
         case 'transport': case 'songDecision': case 'hostTrack': send(a);break;
       }
       sync();

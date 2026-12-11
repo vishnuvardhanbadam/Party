@@ -46,7 +46,8 @@ async function run(){
       createElement:()=>({setAttribute(){}}),body:{append(){},classList:{toggle(){},contains(){return false;}}}
     },JJ:{scenes:require('../public/shared/scenes'),sound:{muted:false}}};
     vm.runInNewContext(fs.readFileSync(__dirname+'/../public/host/phone.js','utf8'),env);
-    const adapter=env.JJ.hostPhone({H,send:screen.send,practice:{count:0},scenes:{},render(){adapter.sync();}});
+    const deck={expanded:false,expand(on){this.expanded=on;}};
+    const adapter=env.JJ.hostPhone({H,deck,send:screen.send,practice:{count:0},scenes:{},render(){adapter.sync();}});
     screen.ws.on('message',raw=>{
       const m=JSON.parse(raw);
       if(m.t==='s'){H.st=m;adapter.sync();}
@@ -81,6 +82,12 @@ async function run(){
     assert.equal(playing.songs.length,1);
     assert.equal(first.song.by,'Host');
     assert.equal(first.song.approved,true);
+    act({t:'songSize',id:first.song.id,expanded:true});
+    await view(s=>s.playback.expanded===true);
+    assert.equal(deck.expanded,true);
+    act({t:'songSize',id:first.song.id,expanded:false});
+    await view(s=>s.playback.id===first.song.id && !s.playback.expanded);
+    assert.equal(deck.expanded,false);
     screen.send(pick('12345678901','queue'));
     const queued=await view(s=>s.songs.length===2);
     assert.equal(queued.playback.id,first.song.id);

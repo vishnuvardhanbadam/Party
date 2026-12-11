@@ -90,7 +90,7 @@
     return result;
   };
 
-  JJ.hostMusic=(send,handoff,soundCheck)=>{
+  JJ.hostMusic=(send,handoff,soundCheck,expand)=>{
     let songs=[],history='',state;
     const local=!!handoff && (location.protocol==='https:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
     button.title='Songs';
@@ -113,6 +113,13 @@
       if(e.target.closest('[data-check]') && local && !state.id){
         panel.close();
         return soundCheck(state.volume);
+      }
+      if(e.target.closest('[data-size]') && state?.id){
+        if(expand){
+          panel.close();
+          expand(!state.expanded,true);
+        } else send({t:'songSize',id:state.id,expanded:!state.expanded});
+        return;
       }
       const control=e.target.closest('[data-control]');
       if(control)return send({t:'transport',action:control.dataset.control,id:state.id});
@@ -164,7 +171,8 @@
       morph(list,`<div class="transport" data-k="transport"><p>${status[state.status]}</p>
         ${now?`<strong>${esc(now.match||now.title)}</strong><div>
         <button class="btn gold" data-control="${paused?'resume':'pause'}">${paused?'Play':'Pause'}</button>
-        <button class="btn ghosty" data-control="skip">Skip</button></div>`:''}
+        <button class="btn ghosty" data-control="skip">Skip</button>
+        ${typeof state.expanded==='boolean'?`<button class="btn ghosty" data-size>${state.expanded?'Back to party':expand?'Fullscreen':'Fill host screen'}</button>`:''}</div>`:''}
         ${!now && local?'<div><button class="btn gold" data-check>Test YouTube audio</button><small>10 seconds · Last Christmas</small></div>':''}
         <label>Volume <input type="range" min="0" max="100" data-volume value="${state.volume}"> ${state.volume}%</label></div>`
         +section(false,'Requests')+section(true,'Up next')+(!songs.length?'<p class="no-requests">Guests can tap the music note on their phones.</p>':''));
