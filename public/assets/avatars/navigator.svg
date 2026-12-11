@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>.o{stroke:#2b1d1a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.n{stroke:none}</style>
+<ellipse cx="100" cy="188" rx="58" ry="8" fill="#000" opacity=".18"/>
+
+<g transform="rotate(14 168 120)"><path d="M168 186 V54" stroke="#2b1d1a" stroke-width="13" stroke-linecap="round"/><path d="M168 186 V54" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M168 180 V160 M168 150 V130 M168 120 V100 M168 90 V70" stroke="#d32f45" stroke-width="8" stroke-dasharray="9 11" fill="none"/>
+<path d="M168 54 Q168 34 148 38" fill="none" stroke="#2b1d1a" stroke-width="13" stroke-linecap="round"/><path d="M168 54 Q168 34 148 38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+<path class="o" d="M62 188 L64 142 Q100 130 136 142 L138 188Z" fill="#2e8b57"/>
+<path d="M78 160 l8 8 l-8 8 M118 160 l-8 8 l8 8" stroke="#fff" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+<path class="o" d="M66 150 Q44 156 40 176" fill="none" stroke="#ffd9b8" stroke-width="13"/><path class="o" d="M134 150 Q150 156 156 172" fill="none" stroke="#ffd9b8" stroke-width="13"/>
+<circle class="o" cx="100" cy="100" r="50" fill="#ffd9b8"/>
+<path class="o" d="M46 104 Q36 44 100 40 Q164 44 154 104 L148 140 Q138 150 132 120 Q130 80 100 74 Q70 80 68 120 Q62 150 52 140Z" fill="#ff8a1f"/>
+<path class="n" d="M70 82 Q100 66 130 82 Q116 70 100 70 Q84 70 70 82Z" fill="#ffb25c"/>
+<g><circle cx="80" cy="106" r="7" fill="#2b1d1a"/><circle cx="120" cy="106" r="7" fill="#2b1d1a"/>
+<circle cx="82.5" cy="103" r="2.66" fill="#fff"/><circle cx="122.5" cy="103" r="2.66" fill="#fff"/></g><path d="M70 94 q8 -6 16 -2 M130 94 q-8 -6 -16 -2" stroke="#2b1d1a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="120" rx="9" ry="6" fill="#ff8fa3" opacity=".6"/><ellipse cx="134" cy="120" rx="9" ry="6" fill="#ff8fa3" opacity=".6"/>
+<path class="o" d="M90 124 Q100 134 110 124" fill="#c0283d"/>
+<g transform="translate(100 150)"><path class="o" d="M-30 0 Q0 14 30 0 L26 14 Q0 28 -26 14Z" fill="#fff"/><path d="M-12 8 l4 10 M0 10 l4 10 M12 8 l4 10" stroke="#d32f45" stroke-width="4"/></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>.o{stroke:#2b1d1a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.n{stroke:none}.wheel{animation:spin .5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+<ellipse cx="100" cy="188" rx="58" ry="8" fill="#000" opacity=".18"/>
+
+<path d="M120 36 Q132 14 150 10 M126 34 Q144 28 158 32" fill="none" stroke="#7a4a28" stroke-width="6" stroke-linecap="round"/><path d="M80 40 Q70 18 52 12 M76 36 Q58 30 44 36" fill="none" stroke="#7a4a28" stroke-width="6" stroke-linecap="round"/>
+<path d="M120 36 Q132 14 150 10 M126 34 Q144 28 158 32 M80 40 Q70 18 52 12 M76 36 Q58 30 44 36" fill="none" stroke="#c88a55" stroke-width="2.5" stroke-linecap="round"/>
+<path class="o" d="M14 150 Q14 118 40 112 L70 106 Q80 62 118 62 Q146 62 152 104 L178 112 Q192 118 192 150 Q192 166 176 166 L28 166 Q14 166 14 150Z" fill="#e63950"/>
+<path class="n" d="M26 140 Q100 128 184 140 L184 148 Q100 138 26 150Z" fill="#fff" opacity=".85"/>
+<g><rect class="o" x="82" y="68" width="62" height="36" rx="12" fill="#bfe6ff"/>
+<circle cx="100.6" cy="87.8" r="8.5" fill="#fff" stroke="#2b1d1a" stroke-width="2.5"/><circle cx="125.4" cy="87.8" r="8.5" fill="#fff" stroke="#2b1d1a" stroke-width="2.5"/>
+<circle cx="103.6" cy="88.88" r="4.5" fill="#2b1d1a"/><circle cx="128.4" cy="88.88" r="4.5" fill="#2b1d1a"/></g>
+<circle class="o" cx="190" cy="136" r="9" fill="#ff3b3b"/><circle cx="190" cy="136" r="16" fill="#ff6a6a" opacity=".35"><animate attributeName="opacity" values=".15;.6;.15" dur="1s" repeatCount="indefinite"/></circle>
+<path class="o" d="M150 152 Q172 160 190 152" fill="none"/><path class="o" d="M18 130 h18 v10 h-18z" fill="#ffd34d"/>
+<text x="104" y="148" font-size="22" font-weight="900" text-anchor="middle" fill="#fff" stroke="#2b1d1a" stroke-width="1.5" font-family="sans-serif">95</text>
+<g class="wheel" style="transform-origin:52px 166px"><circle class="o" cx="52" cy="166" r="16" fill="#2b2b33"/><circle cx="52" cy="166" r="8.8" fill="#e9eef7" stroke="#2b1d1a" stroke-width="2.5"/><path d="M44 166 h16 M52 158 v16" stroke="#2b1d1a" stroke-width="2.5"/></g><g class="wheel" style="transform-origin:152px 166px"><circle class="o" cx="152" cy="166" r="16" fill="#2b2b33"/><circle cx="152" cy="166" r="8.8" fill="#e9eef7" stroke="#2b1d1a" stroke-width="2.5"/><path d="M144 166 h16 M152 158 v16" stroke="#2b1d1a" stroke-width="2.5"/></g>
+</svg>

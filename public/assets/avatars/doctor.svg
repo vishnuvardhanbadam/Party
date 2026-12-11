@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>.o{stroke:#2b1d1a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.n{stroke:none}</style>
+<ellipse cx="100" cy="188" rx="58" ry="8" fill="#000" opacity=".18"/>
+
+<path class="o" d="M126 184 L132 110 Q128 90 150 96" fill="none" stroke="#8a5a3a" stroke-width="9" opacity="0"/>
+<ellipse class="o" cx="100" cy="164" rx="40" ry="26" fill="#a8693d"/><ellipse class="n" cx="100" cy="172" rx="20" ry="14" fill="#f3d9b1"/>
+<g transform="translate(150 160)"><rect class="o" x="-20" y="-14" width="40" height="30" rx="6" fill="#7a4a28"/><path d="M-8 -14 V-20 H8 V-14" fill="none" stroke="#2b1d1a" stroke-width="3"/><path d="M-4 -4 h8 M0 -8 v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M66 50 Q50 28 36 26 M58 38 Q46 36 38 42 M134 50 Q150 28 164 26 M142 38 Q154 36 162 42" fill="none" stroke="#7a4a28" stroke-width="6" stroke-linecap="round"/>
+<ellipse class="o" cx="44" cy="84" rx="13" ry="18" transform="rotate(-30 44 84)" fill="#a8693d"/><ellipse class="o" cx="156" cy="84" rx="13" ry="18" transform="rotate(30 156 84)" fill="#a8693d"/>
+<ellipse class="o" cx="100" cy="102" rx="56" ry="50" fill="#b9794a"/><ellipse class="n" cx="100" cy="120" rx="28" ry="20" fill="#f3d9b1"/>
+<g><circle cx="78" cy="98" r="9" fill="#2b1d1a"/><circle cx="122" cy="98" r="9" fill="#2b1d1a"/>
+<circle cx="80.5" cy="95" r="3.42" fill="#fff"/><circle cx="124.5" cy="95" r="3.42" fill="#fff"/></g><ellipse cx="62" cy="114" rx="9" ry="6" fill="#ff8fa3" opacity=".6"/><ellipse cx="138" cy="114" rx="9" ry="6" fill="#ff8fa3" opacity=".6"/>
+<ellipse class="o" cx="100" cy="112" rx="8" ry="6" fill="#2f9bd8"/><path class="o" d="M92 120 Q100 130 100 124 Q100 130 108 120" fill="none"/>
+<path class="o" d="M64 66 Q100 20 136 66Z" fill="#ff9ec4"/><rect class="o" x="62" y="62" width="76" height="12" rx="6" fill="#fff"/>
+<path d="M96 38 h8 M100 34 v8" stroke="#c0283d" stroke-width="5" stroke-linecap="round" transform="translate(0 6)"/>
+<path class="o" d="M52 138 Q100 164 148 138 L146 154 Q100 180 54 154Z" fill="#d32f45"/>
+<path class="o" d="M124 158 l12 26 l-14 4 l-8 -26z" fill="#d32f45"/><path d="M68 148 l8 14 M88 156 l8 14 M108 156 l8 14" stroke="#ff7a8a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>

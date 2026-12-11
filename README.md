@@ -1,0 +1,137 @@
+# Sush’s Christmas Party
+
+Seven games for a Christmas party. One laptop hosts on wifi, everybody plays on their phones, and a TV (or the laptop screen) shows the shared view.
+
+- **Host screen:** `http://localhost:3000/host` — big screen, QR code, room code, scoreboard.
+- **Phones:** `http://<laptop-ip>:3000` (or just scan the QR code).
+- The games, scenes and music request queue work over the local network. YouTube Music search and embedded YouTube playback need internet access on the host computer.
+
+## Setup
+
+```bash
+npm install
+npm start            # prints your LAN address + room code
+```
+
+Open `http://localhost:3000/host` on the computer connected to your speakers. The default password `12345678` is prefilled and visible on the host form. Change it at setup for a private room. Only the server computer can set it. Keep this browser tab open. Press **F** for fullscreen and have everyone scan the QR code.
+
+One host connection can control the room. Reloading in the same tab restores your session. To switch devices, open **Songs** and choose **Sign out of hosting**. The password, requests and room state expire when the server stops. You can set `HOST_PASSWORD` in your environment before launch to skip password creation. Use trusted Wi-Fi because this server runs over HTTP.
+Set `PORT=8080 npm start` to change the port, or `ROOM=XMAS npm start` to pin the room code (otherwise a new random one is generated on each start).
+
+Host keyboard shortcuts: `M` mute, `F` fullscreen, left and right arrows to browse games, and Enter to start the selection.
+Test everything without a party: `npm test` (boots the server and plays all seven games with bot players).
+
+## Phone remote
+
+1. Leave the host page open on the Mac at `http://localhost:3000/host` (use your configured port). Sign in there once.
+2. Select **Phone remote** on that screen. Scan the pairing QR with the designated phone on the same Wi-Fi. Alternatively, tap **Phone remote** on the guest landing page and enter the six digits from the Mac. The pairing code expires in two minutes and works once. Keep the pairing screen private while connecting.
+3. The phone can change scenes, show or hide the guest QR, announce gift steals, manage guests and songs, start games, run rounds, and show scores.
+
+One phone can pair at a time. Keep its browser tab to reconnect after sleep. Select **Phone paired → Disconnect phone** on the Mac to revoke access, then pair the next person. The guest room code does not grant remote access.
+
+## Play as host
+
+Choose **Play as host** in the Mac lobby or on the paired remote. On the phone, enter your name and pick a character before starting a game. You count as one of the 3–16 players. Tap **Choose game** to start a round. For games with a setup step, select the deck or format first.
+
+**Host controls** takes you back to the remote. **My game** returns to the same player screen, keeping cards, votes and drawing tools on the phone. Leave the Mac connected to the TV and speakers. You can also run the party without taking a player spot.
+
+## Party scenes
+
+Open **Scenes** in the host lobby or use number keys. **1** is Arrivals, **2** White Elephant, **3** Music, **4** Drinks, **5** Games and **6** Winter Night. **Q** toggles the QR code and roster. White Elephant, Music and Drinks begin in display mode. Browsing games or playing a round temporarily shows the Games scene.
+
+## White Elephant
+
+Choose **Scenes → White Elephant**. When someone takes a gift, tap their name or enter it and press **Announce**. The screen shows a short gift animation with their name, for example “Vish has used their one steal!” There’s no digital turn order or gift tracking.
+
+## Host picks and guest requests
+
+On the Mac or paired phone, open **Songs → Pick a song**. Search by song or artist, or paste a YouTube Music or YouTube link. **Play now** replaces the current song and keeps the rest of the queue. **Add to queue** plays the selection after approved songs, or starts it if the player is idle. Neither action needs guest approval. Choosing an existing request keeps the guest’s name.
+
+
+Guests can tap the music note on the phone at any time, even before choosing a character. Enter a title and artist or paste a track link from YouTube Music. Before joining, use the room code from the host screen. Guest names and pending requests are visible to the host, so anyone watching the host display can also see them when the panel opens.
+
+Choose **Find recording** to select a specific version. The server sends search text and title-only requests to YouTube Music via the unofficial `ytmusic-api` library. Pasting a YouTube link also works when search is unavailable.
+
+With an empty playback queue on the Mac, choose **Songs → Test YouTube audio** for a ten-second sound check. It leaves the guest queue untouched.
+
+In **Songs**, approve a request to start playback through the visible embedded YouTube player on the host computer. Additional approvals play in approval order. If the browser blocks autoplay, click **Start audio** on the Mac. If a video cannot be embedded, try another link. The host can pause, skip or adjust volume. The game sound button controls game audio separately.
+
+Use **Songs** on the paired phone to approve or decline requests, play, pause, skip, and change music volume. The Mac stays connected to the speakers. If the browser blocks playback, click **Start audio** on the Mac.
+
+## The games
+
+| Game | Players | Notes |
+|---|---|---|
+| **Spill the Beans** | 3–16 | Five anonymous office votes. The host can skip a prompt. At least three votes and two picks for the same person are required to reveal a name. |
+| **Did You Really?** | 3–16 | The phone assigns a truth or bluff. Write a story without names, then guess which stories are real. At least two submissions are required. |
+| **Read the Room** | 3–16 | Answer yes or no, then estimate what percentage said yes. The nearest guesses win 100 points each if at least three people answer. |
+| 🎭 **Who Stole Christmas?** (Mafia) | 5–12 | Grinches (≈1 per 4 players), Elf Detective, Nurse Reindeer, Villagers. Roles go privately to phones. Night = dark host screen with heavy snow. Eliminated players become ghosts who send emoji reactions and can see everyone's role. The host has a timer (+30s / skip) and a narrator box with auto-generated narration plus a custom announcement field. |
+| 🦌 **Antler Up!** (Heads Up) | 3+ | Teams alternate turns, 60 seconds each. Holder puts the phone on their forehead (landscape; it auto-rotates the UI if the phone is in portrait). Tilt **down** = correct, tilt **up** = pass (DeviceOrientation, with the iOS permission prompt on the "I'm ready" tap; tap zones on the screen sides are the fallback). **Clue-givers see the word on their own phones; the host screen never shows it.** 6 decks × 40+ cards. |
+| ⛄ **Sketchy Snowman** (Pictionary) | 3+ | Drawer gets the word and draws on a phone canvas (4 colours, eraser, undo, clear). Strokes stream to the host screen live. Guesses are fuzzy-matched (typos, plurals, case); letter hints appear over time; faster guesses score more; 80-second turns. |
+| 🏢 **The Holiday Office Party** | 3+ | Manager Moose runs it in a North Pole break room. Rounds: Office Feud (answers are grouped and revealed board-style), Who's Most Likely (podium), Office Quiz (faster = more points), Fill-in-the-Blank Memo (anonymous voting, authors revealed). 30+ prompts per round type in `lib/office-content.js`. |
+
+Spill the Beans, Did You Really? and Read the Room let anyone pass privately. Of these three, only Read the Room changes public scores. Start with a group that wants to play, and skip questions people are uncomfortable with. No individual ballots appear on the host screen. Friends may still infer answers in a small group. The local server processes choices in memory over unencrypted Wi-Fi. Use a trusted network and avoid sensitive material.
+
+Scores accumulate across games and appear on the leaderboard with shared ranks for tied players (host → **End game** or **Scores**).
+
+## Characters
+
+30 portraits are included locally. There are eight office characters, ten winter animals, six pirates and six cars. Existing avatar IDs keep their new portraits on reconnect. Artwork lives in `public/assets/covers.webp`, `public/assets/avatars/winter.webp` and `public/assets/avatars/crew.webp`. The original SVGs remain available.
+
+Put your own square character images in `public/assets/avatars/custom/One Piece/` or another named subfolder. Reload the host and phones to see the new pack. The tab appears when the folder contains images.
+
+## Practice players
+
+Choose **Add bot** in the lobby or select a game and add the exact number of missing players. **Clear bots** removes only practice players managed by this host tab. Keep the tab open while playing. Each bot connects as a separate player and takes one of the 16 seats. Closing the tab can leave an offline seat that the host can remove by clicking the player.
+
+Bots make simulated choices and guesses. They use preset stories and simple drawings, and cannot give spoken clues or participate in live discussion. Their votes count in polls, so clear them before playing for real.
+
+The lobby and game library use local WebP art and a system sans-serif typeface. Change the typeface in `public/shared/polish.css`.
+
+## Adding a game
+
+Create `games/<name>.js` — it's auto-loaded. Export:
+
+```js
+module.exports = {
+  name, tagline, desc, min, max,          // metadata shown in the game library
+  init(ctx, players) { return state },    // game state lives on the server only
+  onInput(ctx, state, player, msg) {},    // msg = whatever the phone sent
+  onHostInput(ctx, state, msg) {},        // optional: host buttons (skip, deck pick…)
+  tick(ctx, state, now) {},               // called every 250 ms
+  hostView(ctx, state) { return {…} },    // JSON for the big screen (may include `controls:[{label,send}]`)
+  playerView(ctx, state, player) { … },   // JSON for ONE phone — put secrets only here
+};
+```
+
+`ctx` gives you `addScore`, `isConnected`, `toHost`, `sound`, `end`, etc. (see `server.js`). Then add a renderer on each side: `public/host/games/<name>.js` (`HG.<name> = { render(view, c) → html, mount? }`) and `public/controller/games/<name>.js` (`CG.<name> = { render(view, c) → html }`). Elements with `data-send='{"type":"…"}'` send input events when tapped. Both sides diff-patch the DOM so animations and typed text survive updates.
+
+## Wifi troubleshooting
+
+1. **Same network.** Phones and the laptop must be on the same wifi (phones on mobile data won't reach it). The server prints every LAN address it finds; the QR uses the first private one. If you have VPN/Docker adapters and the QR shows the wrong IP, open the host page via the right address manually (`http://<right-ip>:3000/host`) — phones can still type `ip:3000` + the room code.
+2. **Firewall.** macOS: *System Settings → Network → Firewall* → allow incoming connections for `node` (or turn the firewall off for the party). Windows: allow Node.js on *Private networks* when prompted (or `netsh advfirewall firewall add rule name="Party" dir=in action=allow protocol=TCP localport=3000`). Linux: `sudo ufw allow 3000/tcp`.
+3. **Guest wifi / "client isolation".** Many guest networks, hotels and offices block devices from talking to each other. Symptom: the laptop loads `localhost` fine but phones time out. Fix: use the main (non-guest) network, or the hotspot fallback below.
+4. **Hotspot fallback (works anywhere, even with no internet):** turn on your **phone's hotspot** or the laptop's *Internet Sharing / Mobile Hotspot*, connect the laptop and the other phones to it, restart `npm start`, and use the newly printed address. The hotspot owner's phone can join too via the same hotspot.
+5. **Phone sleeps or locks?** Reopen the same browser. A saved token lets that device reclaim its seat during play. After the round, the host can remove a disconnected player from the lobby if they need to switch phones.
+6. **Still stuck?** Check the port isn't used (`PORT=3001 npm start`) and that the URL starts with `http://` (not `https://`).
+
+## Notes & limitations
+
+- Haptic vibration works on Android Chrome; iOS Safari doesn't expose the Vibration API, so iPhones get visual feedback only.
+- Tilt controls need a secure-ish context on some browsers: iOS Safari only exposes `DeviceOrientation` after the permission prompt (we ask on the "I'm ready" tap) and may require HTTPS on newer iOS versions. If tilt doesn't work, the on-screen ✅ / ⏭ side zones always do. Tilt has only been checked in code and with the on-screen fallback; please try it on your own phones before the party.
+- Host sound starts after the first click on the host page (browser autoplay rules).
+- State lives in memory; restarting the server ends the party.
+
+## Layout
+
+```
+server.js            HTTP + WebSocket server, room, players, broadcast loop
+games/*.js           game plug-ins (mafia, antler, sketchy, office)
+lib/                 helpers + office prompt banks
+public/host/         big-screen UI (+ games/)
+public/controller/   phone UI (+ games/)
+public/shared/       theme.css, DOM morph, snow, particles, confetti, synthesized sound
+public/assets/       lobby art, cover portraits, SVG avatars, fonts folder
+scripts/             avatar generator
+test/smoke.js        bot-driven end-to-end test
+```

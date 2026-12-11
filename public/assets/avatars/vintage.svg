@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>.o{stroke:#2b1d1a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.n{stroke:none}.wheel{animation:spin .5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+<ellipse cx="100" cy="188" rx="58" ry="8" fill="#000" opacity=".18"/>
+
+<path class="o" d="M10 152 Q8 126 36 120 Q50 70 98 68 L136 70 Q156 74 164 108 Q192 112 194 140 Q196 166 172 166 L26 166 Q10 166 10 152Z" fill="#1d3a72"/>
+<path class="o" d="M10 140 Q60 128 110 136 Q150 130 194 140" fill="none"/>
+<path class="n" d="M34 122 Q60 110 90 116 L120 116" fill="none"/>
+<path class="o" d="M30 128 Q20 150 30 166 L60 166 Q50 150 60 128Z" fill="#162c58"/><path class="o" d="M130 128 Q122 150 134 166 L176 166 Q168 150 176 130Z" fill="#162c58"/>
+<g><rect class="o" x="74" y="74" width="66" height="36" rx="12" fill="#bfe6ff"/>
+<circle cx="93.8" cy="93.8" r="8.5" fill="#fff" stroke="#2b1d1a" stroke-width="2.5"/><circle cx="120.19999999999999" cy="93.8" r="8.5" fill="#fff" stroke="#2b1d1a" stroke-width="2.5"/>
+<circle cx="96.8" cy="94.88" r="4.5" fill="#2b1d1a"/><circle cx="123.19999999999999" cy="94.88" r="4.5" fill="#2b1d1a"/></g>
+<path class="o" d="M164 124 H188 V146 H164Z" fill="#cfd6e4"/><path d="M168 130 H184 M168 136 H184 M168 142 H184" stroke="#2b1d1a" stroke-width="2"/>
+<circle class="o" cx="176" cy="112" r="7" fill="#fff6c9"/>
+<path class="o" d="M80 118 Q110 150 150 128 L148 142 Q110 170 78 138Z" fill="#c0283d"/><path d="M92 128 l6 12 M110 134 l6 12 M128 130 l6 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path class="o" d="M62 120 Q40 136 38 152 L52 156 Q56 140 72 128Z" fill="#c0283d"/>
+<g class="wheel" style="transform-origin:48px 166px"><circle class="o" cx="48" cy="166" r="17" fill="#2b2b33"/><circle cx="48" cy="166" r="9.350000000000001" fill="#e9eef7" stroke="#2b1d1a" stroke-width="2.5"/><path d="M39.5 166 h17 M48 157.5 v17" stroke="#2b1d1a" stroke-width="2.5"/></g><g class="wheel" style="transform-origin:150px 166px"><circle class="o" cx="150" cy="166" r="17" fill="#2b2b33"/><circle cx="150" cy="166" r="9.350000000000001" fill="#e9eef7" stroke="#2b1d1a" stroke-width="2.5"/><path d="M141.5 166 h17 M150 157.5 v17" stroke="#2b1d1a" stroke-width="2.5"/></g>
+</svg>

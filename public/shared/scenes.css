@@ -1,0 +1,50 @@
+body {--scene-base:#030920;--scene-color:#ffe2ae}
+body:is([data-mode=join],[data-mode=lobby]) {background:var(--scene-base)}
+body:not([data-scene=winter]) .winter-scene {
+  background:linear-gradient(var(--scene-base),transparent 18%,transparent 75%,var(--scene-base)) center/100% min(100%,48vw) no-repeat,
+             var(--panorama,url(/assets/office.webp)) center/100% min(100%,48vw) no-repeat,var(--scene-base)
+}
+body[data-scene=music] #snow {filter:hue-rotate(69deg)}
+body[data-scene=drinks] #snow {filter:hue-rotate(184deg);opacity:.72}
+body[data-scene=gifts] #snow {filter:hue-rotate(-71deg);opacity:.78}
+body:is([data-scene=gifts],[data-scene=music],[data-scene=drinks]) :is(.credentials,.scan) {background:linear-gradient(145deg,#ffffff15,var(--scene-base));border-color:color-mix(in srgb,var(--scene-color) 34%,transparent)}
+.scene-switch,.qr-toggle {border:1px solid #ffffff36;border-radius:99px;font-size:14px;padding:11px 15px;white-space:nowrap;display:flex;align-items:center;gap:6px;background:#050b1888}
+.scene-switch:hover,.qr-toggle:hover {background:#ffffff23}
+.scene-switch i {width:8px;height:8px;background:var(--scene-color);border-radius:50%;box-shadow:0 0 12px var(--scene-color)}
+.scene-switch span {color:var(--scene-color)}
+.scene-picker,.music-panel {color:white;background:#070f21;border:1px solid #ffffff2e;box-shadow:0 30px 110px #0009;border-radius:26px;padding:clamp(18px,2.2vw,35px);width:min(95vw,1080px);max-height:90dvh;overflow:auto}
+.scene-picker::backdrop,.music-panel::backdrop {background:#000a;backdrop-filter:blur(14px)}
+.scene-picker header,.music-panel header {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.scene-picker h2,.music-panel h2 {font-size:clamp(25px,3vw,42px)}
+.scene-picker header button,.music-panel header button {font-size:30px}
+.scene-options {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scene-options button {border:1px solid #ffffff25;border-radius:17px;overflow:hidden;background:#ffffff09}
+.scene-options button:hover {background:#ffffff20}
+.scene-options button[aria-pressed=true] {outline:2px solid var(--scene-color);outline-offset:2px}
+.scene-options img {display:block;width:100%;aspect-ratio:2.25;object-fit:cover}
+.scene-options span {display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,1.4vw,22px);letter-spacing:-.02em;font-weight:600;padding:12px}
+.scene-options kbd {border:1px solid #fff3;border-radius:6px;padding:3px 6px;font:13px var(--ui);opacity:.7}
+.scene-picker p {font-size:15px;color:#bac9df;margin:20px 0 0}
+.scene-caption {display:none}
+.display-only :is(.scan,.roster) {display:none}
+.display-only .waiting .welcome {padding:0 0 10vh;gap:5vh}
+.display-only .waiting .welcome .holiday-title {width:min(46vw,81vh,1040px)}
+.display-only .scene-caption {display:flex;align-items:center;justify-content:center;gap:.7em;color:var(--scene-color);font-size:clamp(28px,min(4.7vw,7vh),95px);line-height:1;font-weight:600;letter-spacing:-.045em;text-shadow:0 2px 30px var(--scene-base)}
+.meter {height:.87em;display:flex;gap:.05em;align-items:center}
+.meter i {height:100%;width:.08em;background:currentColor;box-shadow:0 0 12px currentColor;border-radius:99px;animation:pulse-bar .48s alternate ease-in-out infinite}
+.meter i:nth-child(2n){animation-delay:-.2s;animation-duration:.32s}
+.meter i:nth-child(3){animation-delay:-.6s;animation-duration:.67s}
+@keyframes pulse-bar {from{transform:scaleY(.23)}to{transform:scaleY(1)}}
+@media(max-width:1350px){.scene-switch span {display:none}.waiting .mast nav {gap:5px}.waiting .mast .btn {margin-left:2px}}
+@media(max-width:960px){.waiting .mast {flex-wrap:wrap;justify-content:center;gap:10px}.waiting .mast nav {flex-wrap:wrap;justify-content:center}.waiting .mast .brand {max-width:100%}.scene-switch,.qr-toggle {padding:9px 11px}}
+@media(max-width:720px){.scene-options {grid-template-columns:repeat(2,1fr);gap:10px}.scene-options span{padding:9px}.scene-options kbd {display:none}}
+@media(max-aspect-ratio:6/5) {
+  body:not([data-scene=winter]) .winter-scene {background:var(--scene-base);display:flex}
+  body:not([data-scene=winter]) .winter-scene::before,body:not([data-scene=winter]) .winter-scene::after {
+    position:relative;inset:auto;margin-top:8vh;flex:1;height:min(56vw,36vh);opacity:.95;
+    mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent)
+  }
+  body:not([data-scene=winter]) .welcome {padding-top:min(36vw,27vh)}
+  .display-only .waiting .welcome .holiday-title {width:min(87vw,68vh)}
+  body:not([data-scene=winter])[data-mode=lobby]:has(#app) .winter-scene {opacity:.3}
+}

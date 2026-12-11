@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<style>.o{stroke:#2b1d1a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.n{stroke:none}.wheel{animation:spin .5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+<ellipse cx="100" cy="188" rx="58" ry="8" fill="#000" opacity=".18"/>
+
+<g><path class="o" d="M6 164 L6 138 L18 126 H70 L78 164Z" fill="#c0283d"/><path class="o" d="M16 126 L22 114 H62 L70 126Z" fill="#e8465a"/>
+<path class="o" d="M6 130 L-0 120" fill="none" stroke="#7a4a28" stroke-width="5" opacity="0"/>
+<path class="o" d="M10 124 Q-4 110 4 98 M10 124 Q-10 120 -2 108" fill="none" stroke="#7a4a28" stroke-width="5" opacity="0"/>
+<path d="M30 120 Q24 100 10 94 M34 118 Q40 98 56 92" fill="none" stroke="#7a4a28" stroke-width="5" stroke-linecap="round"/>
+<path d="M30 120 Q24 100 10 94 M34 118 Q40 98 56 92" fill="none" stroke="#c88a55" stroke-width="2" stroke-linecap="round"/></g>
+<path class="o" d="M70 164 L70 100 Q70 78 100 76 L130 76 Q146 80 150 104 L156 164Z" fill="#b5703f"/>
+<path class="n" d="M72 150 L152 150 L154 164 L72 164Z" fill="#8c4f2a"/><circle cx="92" cy="140" r="6" fill="#7a4a28"/><circle cx="130" cy="150" r="5" fill="#7a4a28"/>
+<g><rect class="o" x="80" y="82" width="62" height="34" rx="12" fill="#bfe6ff"/>
+<circle cx="98.6" cy="100.7" r="8.5" fill="#fff" stroke="#2b1d1a" stroke-width="2.5"/><circle cx="123.4" cy="100.7" r="8.5" fill="#fff" stroke="#2b1d1a" stroke-width="2.5"/>
+<circle cx="101.6" cy="101.72" r="4.5" fill="#2b1d1a"/><circle cx="126.4" cy="101.72" r="4.5" fill="#2b1d1a"/></g>
+<path class="o" d="M104 164 Q150 164 184 164 L186 150 Q186 124 160 118 L152 104" fill="#b5703f" opacity="0"/>
+<path class="o" d="M130 164 L186 164 L186 144 Q186 130 170 128 L152 128Z" fill="#b5703f"/>
+<path class="o" d="M96 98 L40 70 L34 84" fill="none" stroke="#8a8f99" stroke-width="7" stroke-linecap="round"/><path class="o" d="M34 84 q-8 8 0 14" fill="none" stroke="#ffd34d" stroke-width="5"/>
+<circle class="o" cx="186" cy="146" r="7" fill="#ffe27a"/>
+<g class="wheel" style="transform-origin:100px 166px"><circle class="o" cx="100" cy="166" r="17" fill="#2b2b33"/><circle cx="100" cy="166" r="9.350000000000001" fill="#d7c9b8" stroke="#2b1d1a" stroke-width="2.5"/><path d="M91.5 166 h17 M100 157.5 v17" stroke="#2b1d1a" stroke-width="2.5"/></g><g class="wheel" style="transform-origin:162px 166px"><circle class="o" cx="162" cy="166" r="17" fill="#2b2b33"/><circle cx="162" cy="166" r="9.350000000000001" fill="#d7c9b8" stroke="#2b1d1a" stroke-width="2.5"/><path d="M153.5 166 h17 M162 157.5 v17" stroke="#2b1d1a" stroke-width="2.5"/></g>
+</svg>

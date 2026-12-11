@@ -1,0 +1,66 @@
+[
+  {
+    "id": "cast_beans",
+    "name": "The Gossip",
+    "tab": "office",
+    "color": "#82bbff",
+    "portrait": "beans",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_crush",
+    "name": "Secret Admirer",
+    "tab": "office",
+    "color": "#ff85ce",
+    "portrait": "crush",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_bluff",
+    "name": "The Bluff",
+    "tab": "office",
+    "color": "#c99aff",
+    "portrait": "bluff",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_room",
+    "name": "The Analyst",
+    "tab": "office",
+    "color": "#5ce2d6",
+    "portrait": "room",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_office",
+    "name": "The Boss",
+    "tab": "office",
+    "color": "#ffcb7a",
+    "portrait": "office",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_antler",
+    "name": "The Intern",
+    "tab": "office",
+    "color": "#98ea87",
+    "portrait": "antler",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_sketchy",
+    "name": "The Creative",
+    "tab": "office",
+    "color": "#92deff",
+    "portrait": "sketchy",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_mafia",
+    "name": "Lunch Thief",
+    "tab": "office",
+    "color": "#ff898f",
+    "portrait": "mafia",
+    "file": "/assets/covers.webp"
+  }
+]

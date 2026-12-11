@@ -1,0 +1,1 @@
+Put your character artwork here, one square image per character. PNG, WebP, JPEG and GIF work. File names become display names. Reload the host and phones before joining. The One Piece tab appears when at least one image is present.

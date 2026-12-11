@@ -1,0 +1,65 @@
+body.remote {height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;background:radial-gradient(ellipse at 100% 0%,#1c3658 0%,transparent 50%),#060f21;color:#fffaf0}
+#remote {max-width:620px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(108px + env(safe-area-inset-bottom));font-size:16px}
+#remote h1 {font-size:clamp(28px,7vw,38px);letter-spacing:-.045em}
+#remote h2 {font-size:22px}
+#remote p {line-height:1.45;color:#c6d5ed}
+#remote .eyebrow {text-transform:uppercase;color:#ffda8d;font-size:11px;letter-spacing:.13em;font-weight:650;display:block;margin:0 0 5px}
+#remote .remote-head,.section-label,.remote .person,.remote .game-pick,.row-actions,#steal,#say{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.disconnect {font-size:14px;color:#d5e3f7;padding:12px 0 12px 6px}
+.on-screen {margin:20px 0;padding:20px;border-radius:22px;background:linear-gradient(95deg,#101936,#101936b3 62%,#11182b44),url(/assets/christmas-night.webp) right center/cover;border:1px solid #ffda8d44}
+.on-screen>div {color:#c3d3ea;font-size:14px;display:flex;align-items:center;gap:7px}
+.live-dot {height:8px;width:8px;border-radius:50%;background:#7affc0;box-shadow:0 0 12px #67ffb7}
+.on-screen strong {display:block;margin:10px 0 6px;font-size:27px;line-height:1.1;letter-spacing:-.04em;overflow-wrap:anywhere}
+.on-screen small {color:#ffe1a8;font-size:15px;overflow-wrap:anywhere}
+.remote nav {display:flex;border-radius:16px;background:#0004;border:1px solid #ffffff15;padding:4px;margin-bottom:18px}
+.remote nav button {font-size:16px;flex:1;padding:12px 6px;border-radius:12px;color:#b9cce2}
+.remote nav button[aria-pressed=true] {background:#2b4263;color:white;font-weight:650}
+.section-label{margin:18px 0 14px}
+.landscapes {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.landscapes button {background:#132442;border:1px solid #ffffff20;border-radius:16px;overflow:hidden;position:relative}
+.landscapes button[aria-pressed=true]{border-color:#ffcf78;box-shadow:0 0 0 2px #ffcf78;color:#ffda94}
+.landscapes img {display:block;width:100%;aspect-ratio:2.05;object-fit:cover}
+.landscapes span {display:block;padding:12px 3px;font-weight:600;font-size:15px}
+#remote .btn {padding:13px 17px;font-size:16px;min-height:46px;border-radius:16px;line-height:1.2}
+#remote .btn.gold {background:#ffdb8e;color:#281408;font-weight:650}
+#remote input{min-width:0;font-size:16px}
+#remote output{display:block;color:#ffda8d;line-height:1.35;overflow-wrap:anywhere}
+#remote output:empty{display:none}
+.row-actions{margin:18px 0;align-items:stretch}
+.row-actions button{flex:1}
+.stack {display:grid;gap:11px}
+.remote .game,.remote .person,.announce {background:#142442;border:1px solid #ffffff1a;border-radius:18px;padding:12px;min-width:0}
+.remote .game-pick {width:100%;text-align:left;gap:14px}
+.remote .game-pick[aria-pressed=true]{color:#ffdc99}
+.game-pick .poster {width:54px;border-radius:12px;flex:none}
+.game-pick span:nth-child(2),.remote .person>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.game-pick small,.remote .person small{display:block;color:#bdcfe5;margin-top:4px}
+.remote .game .btn{width:100%}
+.remote .announce{padding:17px}
+.remote .announce h2{margin-bottom:12px}
+.chips {display:flex;flex-wrap:wrap;gap:8px}
+.chips:not(:empty){margin-top:15px}
+.remote .song-button {left:50%;transform:translateX(-50%);padding:15px 34px;font-size:17px;border:1px solid #efc77a88;background:#162847;box-shadow:0 6px 40px #0009}
+.remote .song-button[hidden]{display:none}
+.remote main:has(.on-screen)::after {content:"";position:fixed;bottom:0;left:0;width:100%;height:98px;pointer-events:none;background:linear-gradient(transparent,#060f21 60%)}
+.login{margin:5vh auto 0;max-width:380px;text-align:center}
+.login img{width:min(75vw,300px);margin-bottom:32px}
+#pair {display:grid;gap:14px;margin:24px auto}
+#pair input.field{font-size:32px;letter-spacing:.24em;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.login a,.remote a {color:#bccfeb;display:inline-block;margin-top:22px}
+@media(max-width:380px){#remote{padding-inline:12px}#remote .btn{font-size:14px;padding-inline:10px}.remote .eyebrow{letter-spacing:.04em}}
+
+/* Keep the private controller mounted across control switches. */
+.seat-link {margin-top:15px;display:flex;gap:10px;align-items:center;width:100%;min-height:48px;border-radius:16px;padding:6px 16px;color:#241605;background:#ffda92;font-size:16px;font-weight:600}
+.seat-link .line-icon:last-child {margin-left:auto}
+.seat-link:disabled {opacity:.6}
+.seat-link+small {display:block;padding-top:9px}
+#host-seat {position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;background:#071128;padding-top:env(safe-area-inset-top)}
+#host-seat[hidden] {visibility:hidden;pointer-events:none}
+#host-seat header {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #ffffff24}
+#host-seat button {font-size:15px;letter-spacing:-.015em;padding:10px 12px;min-height:42px;border-radius:24px;font-weight:550}
+#host-seat [data-controls] {background:#ffffff12}
+#host-seat [data-quick] {background:#ffda92;color:#251801}
+#host-seat iframe {width:100%;flex:1;min-height:0;border:0;background:#060f21}
+body.playing-host {overflow:hidden}
+body.playing-host>.song-button {display:none}

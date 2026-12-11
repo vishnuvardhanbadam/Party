@@ -1,0 +1,104 @@
+.host-login {width:min(440px,91vw);margin:auto;display:grid;gap:18px;background:#071024e8;border-radius:26px;box-shadow:0 18px 60px #0005;border:1px solid #fff3;padding:clamp(20px,4vw,36px);text-align:center;backdrop-filter:blur(20px)}
+.host-login h1 {font-size:clamp(28px,4vw,38px)}
+.host-login p,.music-panel p {color:#c5d4ed;line-height:1.46;margin:0}
+.host-login form,.song-form {display:grid;gap:15px}
+.host-login input,.song-form input {font-size:17px}
+.host-login a {color:#cdd7ef;text-decoration:none}
+.host-login output {color:#ffbfac}
+.host-login output:empty,.music-panel output:empty {display:none}
+body[data-mode=signin] .winter-scene {opacity:.76}
+.song-button {position:fixed;left:22px;bottom:max(18px,env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:9px;background:#0a1025ee;border:1px solid #ffffff42;color:white;padding:11px 16px;border-radius:40px;box-shadow:0 4px 24px #0004;font-size:15px}
+.song-button[hidden],.song-room[hidden]{display:none}
+.song-button b {color:#1b0e03;background:#ffdb83;border-radius:50%;min-width:22px;line-height:22px}
+.song-button svg {color:#ffd796}
+.song-button:hover {border-color:#ffde9a}
+body:has(#app) .song-button {top:calc(env(safe-area-inset-top) + 16px);right:12px;bottom:auto;left:auto;padding:11px}
+body:has(#app) .song-button span {display:none}
+body:has(#app) :is(.entry .mast,#app .topbar) {padding-right:68px}
+body:has(#app) .wardrobe .backlink {max-width:calc(100% - 60px);text-overflow:ellipsis;overflow:hidden}
+@media(max-width:420px){body:has(#app) .entry .mast a{font-size:13px;padding:9px}body:has(#app) .entry .mast .brand{font-size:14px}}
+body:has(#stage)[data-mode=game] #dock {padding-left:80px;padding-right:80px}
+body:has(#stage)[data-mode=game] .song-button span {display:none}
+body:has(#stage)[data-mode=game] .song-button {padding:10px;left:10px}
+.music-panel {width:min(650px,94vw);text-align:left;overscroll-behavior:contain}
+.music-panel header {margin-bottom:12px}
+.music-panel h2 {font-size:clamp(24px,4vw,34px)}
+.music-panel p {font-size:15px}
+.music-panel h3 {font-size:20px;letter-spacing:-.02em;margin:22px 0 8px}
+.music-panel article {display:flex;align-items:center;gap:8px;border-top:1px solid #ffffff1f;padding:14px 0}
+.music-panel article div {flex:1;min-width:0;overflow-wrap:anywhere}
+.music-panel article small {display:block;color:#b8cbea;margin-top:4px}
+.music-panel :is(article,footer) button {padding:10px 14px;font-size:14px}
+.music-panel footer {border-top:1px solid #ffffff22;padding-top:14px;margin-top:18px;text-align:right}
+.music-panel .no-requests {padding:30px 0;text-align:center}
+.music-panel output {display:block;font-size:15px;color:#ffdb9d;line-height:1.4}
+.song-form label {display:block;font-size:15px;font-weight:600}
+.song-form small {color:#b7c9e9;font-weight:400}
+.song-form input {display:block;margin-top:7px;padding:14px}
+@media(max-width:760px) {
+  body:has(#stage) .song-button {left:8px;bottom:10px;padding:10px}
+  body:has(#stage) .song-button span {display:none}
+  body:has(#stage) .roster {padding-bottom:58px}
+  .music-panel article {flex-wrap:wrap}
+  .music-panel article div {flex-basis:100%}
+}
+.music-panel footer,.transport div,.transport label {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.music-panel footer{justify-content:flex-end}
+.transport {display:grid;gap:12px;border-radius:18px;padding:18px;background:linear-gradient(120deg,#182e54,#302343)}
+.transport strong {font-size:21px;overflow-wrap:anywhere}
+.transport p,.song-options,.music-panel summary{font-size:14px;color:#ffda95}
+.transport button{font-size:15px;padding:10px 16px}
+.transport label{font-size:14px}
+.transport input{flex:1;min-width:72px;accent-color:#ffdc91}
+.music-panel summary{cursor:pointer;margin-top:8px}
+.music-panel details input {padding:10px;font-size:16px;width:100%}
+.song-options:empty{display:none}
+.song-options button{display:block;border-top:1px solid #fff3;width:100%;text-align:left;padding:11px;font-size:16px}
+.song-options button:hover{background:#fff2}
+.party-player{position:fixed;bottom:68px;right:14px;width:min(356px,94vw);background:#071329;color:white;box-shadow:0 5px 28px #0008;border:1px solid #fff3;z-index:85;border-radius:14px;overflow:hidden}
+.party-player header{display:flex;gap:8px;align-items:center;font-size:14px;padding:10px 14px}
+.party-player strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.party-player button{background:#ffd982;padding:8px 12px;color:#17203b;border-radius:16px}
+.video-slot{aspect-ratio:16/9;min-height:200px;width:100%}
+.video-slot iframe{display:block;width:100%;height:100%;min-height:200px;border:none}
+#speaker-page{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:20px;min-height:100dvh;background:linear-gradient(#06091a77,#09051ccc),url(/assets/dancefloor.webp) center/cover}
+#speaker-page .party-player{position:static;width:min(86vw,106vh,1100px)}
+#speaker-page a{color:#ffdc95;order:5}
+#speaker-page:has(.party-player:not([hidden])) .idle-player{display:none}
+.party-player.player-left{left:14px;right:auto}
+.party-player button[data-move]{color:#ffdf9a;background:#ffffff10;font-size:18px;padding:4px 9px}
+#speaker-page button[data-move]{display:none}
+.phone-link {position:fixed;bottom:18px;right:20px;z-index:90;display:flex;align-items:center;gap:9px;border-radius:30px;font-size:15px;color:#fff2d3;background:#081329ef;border:1px solid #ffe7ba66;padding:12px 16px}
+.phone-link::before{content:'';display:block;width:9px;height:15px;border:1.7px solid;border-radius:3px;box-shadow:inset 0 -2px #ffe2a6}
+.phone-link[hidden]{display:none}
+.phone-paired .phone-link{color:#8affc8}
+.phone-paired :is(.steal-form,.steal-choices){display:none}
+.pair-phone{max-width:435px}
+.pair-body{display:grid;justify-items:center;gap:16px;text-align:center}
+.pair-body small{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.pair-body strong{color:#ffdc98;font-size:40px;letter-spacing:.14em}
+.pair-qr svg{display:block;width:min(52vw,30vh,240px);border-radius:16px}
+body[data-mode=game] .phone-link{font-size:0;gap:0;right:12px}
+
+/* Shared picker on the display and its paired phone */
+.host-picker {margin:4px 0 18px}
+.track-search label {display:block;margin-bottom:9px;font-size:17px;font-weight:600}
+.track-search>div {display:flex;gap:8px}
+.track-search input.field {flex:1;min-width:0;font-size:16px;padding:13px;border-radius:14px}
+.track-search button.btn,.track-results .btn {font-size:15px;padding:11px 16px;min-height:44px;white-space:nowrap}
+.track-search button.btn {border-radius:14px}
+.host-picker output:not(:empty) {margin-top:10px}
+.track-results article:first-child {margin-top:10px}
+.track-results article strong {font-size:16px;line-height:1.35}
+.track-results .btn.gold {background:#ffdb8e;color:#281408}
+.track-results .btn:disabled {filter:none;opacity:.6}
+@media(max-width:600px){
+  .track-results .btn {flex:1;padding-inline:9px}
+  .track-results article {padding-block:12px;gap:10px}
+  .track-search button.btn {padding-inline:12px}
+}
+body.host-seat .song-button {display:none}
+body.host-seat:has(#app) :is(.entry .mast,#app .topbar) {padding-right:16px}
+body.host-seat .entry .mast {justify-content:center}
+body.host-seat .entry .fields .code {opacity:.75}
+body.host-seat:has(#app) .wardrobe .backlink {max-width:100%}

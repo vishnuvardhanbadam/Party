@@ -1,0 +1,330 @@
+[
+  {
+    "id": "cast_beans",
+    "name": "The Gossip",
+    "tab": "office",
+    "color": "#82bbff",
+    "portrait": "beans",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_crush",
+    "name": "Secret Admirer",
+    "tab": "office",
+    "color": "#ff85ce",
+    "portrait": "crush",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_bluff",
+    "name": "The Bluff",
+    "tab": "office",
+    "color": "#c99aff",
+    "portrait": "bluff",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_room",
+    "name": "The Analyst",
+    "tab": "office",
+    "color": "#5ce2d6",
+    "portrait": "room",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_office",
+    "name": "The Boss",
+    "tab": "office",
+    "color": "#ffcb7a",
+    "portrait": "office",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_antler",
+    "name": "The Intern",
+    "tab": "office",
+    "color": "#98ea87",
+    "portrait": "antler",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_sketchy",
+    "name": "The Creative",
+    "tab": "office",
+    "color": "#92deff",
+    "portrait": "sketchy",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "cast_mafia",
+    "name": "Lunch Thief",
+    "tab": "office",
+    "color": "#ff898f",
+    "portrait": "mafia",
+    "file": "/assets/covers.webp"
+  },
+  {
+    "id": "reindeer",
+    "name": "Reindeer",
+    "tab": "animals",
+    "color": "#b9794a",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      0,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "penguin",
+    "name": "Scarf Penguin",
+    "tab": "animals",
+    "color": "#3d5a99",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      1,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "polarbear",
+    "name": "Santa Polar Bear",
+    "tab": "animals",
+    "color": "#8fb7e8",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      2,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "fox",
+    "name": "Earmuff Fox",
+    "tab": "animals",
+    "color": "#f08a2c",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      3,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "owl",
+    "name": "Wreath Owl",
+    "tab": "animals",
+    "color": "#9a6a45",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      4,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "bunny",
+    "name": "Sweater Bunny",
+    "tab": "animals",
+    "color": "#ff8fb1",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      5,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "cat",
+    "name": "Elf Cat",
+    "tab": "animals",
+    "color": "#8e9bb0",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      6,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "corgi",
+    "name": "Antler Corgi",
+    "tab": "animals",
+    "color": "#e9a04c",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      7,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "hedgehog",
+    "name": "Candy Cane Hedgehog",
+    "tab": "animals",
+    "color": "#8a6a55",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      8,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "redpanda",
+    "name": "Gift Red Panda",
+    "tab": "animals",
+    "color": "#c8512a",
+    "file": "/assets/avatars/winter.webp",
+    "tile": [
+      9,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "captain",
+    "name": "Captain Leo",
+    "tab": "pirates",
+    "color": "#d32f45",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      0,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "swordsman",
+    "name": "First Mate",
+    "tab": "pirates",
+    "color": "#2fa65b",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      1,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "navigator",
+    "name": "Navigator",
+    "tab": "pirates",
+    "color": "#ff8a1f",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      2,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "sniper",
+    "name": "Lookout",
+    "tab": "pirates",
+    "color": "#e6b84a",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      3,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "chef",
+    "name": "Galley Chef",
+    "tab": "pirates",
+    "color": "#f6d35a",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      4,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "doctor",
+    "name": "Ship Doctor",
+    "tab": "pirates",
+    "color": "#ff9ec4",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      5,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "redracer",
+    "name": "Antler Racer",
+    "tab": "racers",
+    "color": "#e63950",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      6,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "towtruck",
+    "name": "Snow Plow",
+    "tab": "racers",
+    "color": "#b5703f",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      7,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "bluesports",
+    "name": "Blue Comet",
+    "tab": "racers",
+    "color": "#2f6fe0",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      8,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "vintage",
+    "name": "Evergreen",
+    "tab": "racers",
+    "color": "#1d3a72",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      9,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "forklift",
+    "name": "Gift Lift",
+    "tab": "racers",
+    "color": "#d32f45",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      10,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "monstertruck",
+    "tab": "racers",
+    "color": "#975aff",
+    "name": "Monster Truck",
+    "file": "/assets/avatars/crew.webp",
+    "tile": [
+      11,
+      4,
+      3
+    ]
+  }
+]

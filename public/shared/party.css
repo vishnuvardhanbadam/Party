@@ -1,0 +1,141 @@
+.waiting .mast .btn.browse{
+  color:#481606;background:linear-gradient(#ffecad,#ffc454);border:1px solid #fff4c2;
+  box-shadow:inset 0 -3px #e6922b,0 4px 25px #ffa62e44;font-weight:750;
+  font-size:clamp(17px,1.25vw,24px);padding:.82em 1.42em;white-space:nowrap
+}
+.waiting .mast .btn.browse:hover{transform:translateY(-2px);background:#ffedb9}
+.hello-party{display:flex;align-items:center;gap:.36em;color:#ffebbd;font-size:clamp(26px,4.3vh,72px);letter-spacing:-.04em;font-weight:650;line-height:1.12;text-shadow:0 3px 20px #000;max-width:93%;overflow-wrap:anywhere}
+body[data-scene=arrivals] .waiting .welcome{gap:1.7vh;padding-bottom:1.4vh}
+@media(min-aspect-ratio:6/5){
+ body[data-scene=arrivals] .waiting .holiday-title {width:min(44vw,54vh,920px)}
+ body[data-scene=arrivals] .waiting .mast {padding-block:1.7vh}
+ body[data-scene=arrivals] .waiting .party-name{font-size:clamp(34px,6.4vh,94px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hello-party,.place{animation:greet .55s cubic-bezier(.22,1.4,.4,1) both}
+ @keyframes greet{from{opacity:0;transform:scale(.85) translateY(15px)}to{opacity:1;transform:none}}
+}
+.g-label {color:#ffdb93;font-size:clamp(12px,1.55vh,19px);letter-spacing:.16em;text-transform:uppercase;font-weight:650}
+.standings{width:min(94vw,1020px);text-align:center;margin:auto;overflow-wrap:anywhere}
+.standings h1 {font-size:clamp(36px,min(6.3vw,8.2vh),100px);line-height:1.06;margin:10px 0}
+.standings p{color:#d9e6ff;line-height:1.4;margin:6px auto;font-size:clamp(16px,2.25vh,26px)}
+.scoreboard{flex:1 0 auto;padding:4vh 0 85px;gap:28px}
+.scoreboard .sb-actions{margin:auto 0 0}
+.podium {display:flex;justify-content:center;align-items:end;gap:10px;margin:3vh auto 18px}
+.place{flex:0 1 29%;min-width:0;--metal:#ffe19a;color:var(--metal)}
+.place:nth-child(2){order:-1}
+.place-2 {--metal:#d7eaff}
+.place-3 {--metal:#ffbb94}
+.place>div {margin-top:10px;padding:2vh 6px calc(1vh + 10px);display:grid;gap:4px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--metal) 22%,#101831),#0c132766);
+ border-top:3px solid var(--metal);border-radius:18px 18px 8px 8px}
+.place-1>div{padding-bottom:6vh}
+.place-2>div{padding-bottom:4vh}
+.place small{font-weight:800;font-size:clamp(16px,2.7vh,28px)}
+.place strong {color:white;font-size:clamp(16px,min(2.6vw,3.7vh),38px);letter-spacing:-.04em}
+.place b{font-size:clamp(14px,2.3vh,25px)}
+.placements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:7px}
+.placements>div{display:flex;align-items:center;gap:12px;background:#c7deff0f;border:1px solid #c7deff22;border-radius:16px;padding:8px 15px}
+.placements .personal{border-color:#ffd686}
+.placements>div>span:first-child{color:#c0ceed;width:34px}
+.placements b{margin-left:auto;color:#ffdf97;white-space:nowrap}
+.placements strong{text-align:left}
+#app .standings{width:100%}
+@media(max-width:720px){
+ .place {flex-basis:33%}.podium{gap:5px}
+ .place strong {font-size:15px}
+ .waiting .mast .btn.browse{padding:.73em 1.12em}
+ .scoreboard .sb-actions .btn{font-size:15px;padding:12px 18px}
+}
+.mast .score-link{border:1px solid #ffffff36;border-radius:99px;padding:11px 15px;display:flex;align-items:center;gap:8px;font-size:14px;background:#050b1888}
+.score-link .line-icon{color:#ffdf9c}
+.mast .score-link:hover{background:#fff2}
+@media(max-width:1480px){.mast .score-link span{display:none}.mast .score-link{padding:11px}}
+
+/* Keep the moonlit doorway open between the two greeters. */
+body[data-scene=arrivals] #snow {width:100vw;height:100dvh;opacity:.76;mask-image:linear-gradient(transparent 7%,#000 20%,#0007 67%,transparent 95%)}
+body[data-scene=arrivals] :is(.entry,.waiting) .mast {background:linear-gradient(180deg,#020a20eb,#020a2077 75%,transparent);text-shadow:0 1px 6px #02061a}
+body[data-scene=arrivals] .waiting .mast nav button:not(.browse){background:#03102788;backdrop-filter:blur(9px)}
+body[data-scene=arrivals] .waiting .mast nav button:not(.browse):hover{background:#203456}
+body[data-scene=arrivals] .waiting .scan,body[data-scene=arrivals] .credentials {
+  border:1px solid #ffdfa082;background:linear-gradient(135deg,#172f61eb,#061738ed 80%);
+  box-shadow:inset 0 1px #fff2,0 12px 48px #010a2866,0 0 35px #ffaa4112
+}
+body[data-scene=arrivals] .scan b{color:#ffe1a0}
+body[data-scene=arrivals] .scan small{color:#f1f3ff}
+body[data-scene=arrivals] .scan strong{font-size:clamp(21px,3.05vh,42px)}
+body[data-scene=arrivals] .scan span{margin-bottom:1.8vh}
+body[data-scene=arrivals] .roster{background:linear-gradient(transparent,#010b24d9);padding-bottom:2.5vh}
+body[data-scene=arrivals] .hello-party{max-width:min(94vw,750px);line-height:1.18;color:#fff0cb;letter-spacing:-.025em;font:italic 600 clamp(26px,4.3vh,68px)/1.16 Georgia,serif;text-wrap:balance}
+.hello-party::before,.hello-party::after{content:'';width:.48em;height:.65em;background:#ffdb80;flex:none;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0% 50%,38% 35%)}
+.hello-party .av{flex:none;border-radius:50%;box-shadow:0 0 0 2px #ffdc8f,0 0 24px #ffbd5655}
+.arrival-invite{font-size:clamp(15px,2.05vh,26px);font-weight:500;color:#fff4df;line-height:1.3;text-shadow:0 1px 9px #000;max-width:min(89vw,650px);text-wrap:balance;overflow-wrap:anywhere}
+.guest-welcome{text-align:center;color:#ffe5aa;font:italic 600 clamp(23px,3.5vh,34px)/1.12 Georgia,serif}
+body[data-scene=arrivals] #app :is(.guest-song,.credentials button){background:linear-gradient(#ffefba,#ffcc66);color:#391d06}
+body[data-scene=arrivals] #app .screen[data-k=lobby]{overflow-y:auto;justify-content:safe center;padding-bottom:24px}
+@media(min-aspect-ratio:6/5){
+ body[data-scene=arrivals] .winter-scene {background:linear-gradient(180deg,#000c294d,transparent 22%,transparent 70%,#020b248c 94%),var(--panorama) center / 100% 100% no-repeat,#020e2f}
+ body[data-scene=arrivals] .waiting .welcome{gap:1.55vh;padding:1vh 0}
+ body[data-scene=arrivals] .waiting .hello-party,body[data-scene=arrivals] .arrival-invite{max-width:40vw}
+ body[data-scene=arrivals] .waiting .holiday-title{width:min(41vw,54vh,920px)}
+ body[data-scene=arrivals] .waiting:has(.seat) .holiday-title{width:min(40vw,46vh,840px)}
+ body[data-scene=arrivals] .waiting:has(.seat:nth-child(9)) .holiday-title{width:min(36vw,40vh,780px)}
+ body[data-scene=arrivals] .waiting .scan{gap:1.6vw;padding:1.65vh 2.1vw 1.65vh 1.65vh}
+ body[data-scene=arrivals] .waiting .ticket{height:clamp(134px,min(22vh,14vw),295px);padding:9px}
+ body[data-scene=arrivals] .waiting .scan strong{font-size:min(2vw,3.2vh,44px)}
+ body[data-scene=arrivals] .waiting .scan span{font-size:clamp(14px,min(1.35vw,2vh),25px)}
+ body[data-scene=arrivals] .waiting .scan b{font-size:clamp(31px,min(3.7vw,5.5vh),76px)}
+ body[data-scene=arrivals].display-only .waiting .holiday-title{width:min(43vw,73vh,1020px)}
+ body[data-scene=arrivals].display-only .waiting .welcome{gap:3vh;padding-bottom:8vh}
+}
+@media(max-aspect-ratio:6/5){
+ body[data-scene=arrivals] .winter-scene{background:linear-gradient(#020b24,#082460 44%,#020b24)}
+ body[data-scene=arrivals] .winter-scene::before,body[data-scene=arrivals] .winter-scene::after{height:min(68vw,34vh);margin-top:9vh;mask-image:linear-gradient(transparent,#000 16%,#000 73%,transparent)}
+ body[data-scene=arrivals] :is(.waiting,.entry) .welcome{padding-top:min(43vw,23vh);gap:2vh;padding-bottom:1vh}
+ body[data-scene=arrivals] .waiting .holiday-title,body[data-scene=arrivals] .entry .holiday-title{width:min(80vw,58vh)}
+ body[data-scene=arrivals] .waiting .scan strong{font-size:clamp(16px,4.7vw,28px)}
+ body[data-scene=arrivals] .waiting .scan span{font-size:clamp(12px,3.3vw,18px)}
+ body[data-scene=arrivals] .entry .credentials{gap:12px}
+ body[data-scene=arrivals] .entry .strap{padding:12px 6px 16px}
+ body[data-scene=arrivals] .waiting .roster{padding-bottom:75px}
+}
+
+/* The host cues a single, temporary announcement for a real-world steal. */
+.steal-stage {margin:auto;display:grid;justify-items:center;align-content:center;gap:4vh;padding:3vh 0 11vh}
+.steal-stage h1 {font:700 clamp(52px,min(7.7vw,12vh),160px)/.97 Georgia,serif;letter-spacing:-.055em;color:#fff1cf;text-shadow:0 5px 28px #0008}
+.steal-stage .btn.gold {color:#411f03;background:linear-gradient(#fff0b2,#ffbd53);box-shadow:inset 0 -3px #b56617,0 5px 28px #ffa42230;font-size:clamp(19px,3vh,38px);padding:.75em 1.8em;font-weight:700}
+.steal-flash h1 {font:700 clamp(30px,min(5.5vw,9vh),108px)/1.05 var(--ui);letter-spacing:-.05em}
+.steal-flash em {color:#ffda82;font-style:normal}
+.steal-flash svg {width:clamp(95px,min(15vw,23vh),265px);margin-bottom:2vh;filter:drop-shadow(0 0 24px #ffac373b)}
+body[data-scene=gifts] #snow {width:100vw;height:100dvh}
+@media(max-aspect-ratio:6/5){.steal-stage{padding-top:27vh}}
+@media(prefers-reduced-motion:no-preference){
+  .steal-flash svg {animation:gift-swoop 3.5s both}
+  .steal-flash h1 {animation:steal-announce 3.5s both}
+  @keyframes gift-swoop {
+    0%{transform:translate(-28vw,2vh) rotate(-30deg) scale(.4);opacity:0}
+    10%{transform:translate(-10vw,-6vh) rotate(-8deg);opacity:1}
+    18%{transform:translateY(1vh) rotate(9deg) scale(1.1,.94)}
+    24%,84%{transform:rotate(-5deg)}
+    93%{opacity:1;transform:translate(9vw,-5vh) rotate(12deg)}
+    100%{opacity:0;transform:translate(29vw,3vh) rotate(30deg) scale(.5)}
+  }
+  @keyframes steal-announce {
+    0%,10%{opacity:0;transform:translateY(12px) scale(.86)}
+    19%{opacity:1;transform:scale(1.05)}
+    26%,92%{opacity:1;transform:scale(1)}
+    100%{opacity:0;transform:scale(.96)}
+  }
+}
+.steal-stage{width:min(42vw,800px);gap:3vh}
+.steal-form{display:grid;gap:14px;width:min(100%,460px);font-size:clamp(19px,2.7vh,32px);color:#fff0cc}
+.steal-form div{display:flex;align-items:center;gap:9px}
+.steal-form input{min-width:0;font-size:18px;background:#001f18d9}
+.steal-form .btn.gold{padding:15px 22px;font-size:18px}
+.steal-choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-height:26vh;overflow-y:auto;padding:4px;width:100%}
+.steal-choices button{display:flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere;border-radius:40px;border:1px solid #ffdf8959;background:#092b24d9;padding:6px 15px 6px 6px;font-size:17px}
+.steal-choices button:hover{background:#1a543a;border-color:#ffdb81}
+.steal-flash{min-width:0;width:100%}
+.steal-flash h1{font-size:clamp(28px,min(4.3vw,7vh),85px);line-height:1.1}
+.steal-flash strong{display:block;color:#ffdc82;font-size:1.35em;margin-bottom:.12em;overflow-wrap:anywhere}
+@media(max-aspect-ratio:6/5){.steal-stage{width:90vw}.steal-form .btn.gold{padding:15px;font-size:16px}}
