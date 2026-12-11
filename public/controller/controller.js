@@ -50,7 +50,7 @@
       <form id="entry" class="credentials">
         ${embedded?'<h2 class="guest-welcome">Play as host</h2>':S.hello?.scene==='arrivals'?'<h2 class="guest-welcome">So glad you’re here!</h2>':''}
         <div class="fields"><label>Your name<input id="name" required maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Alex" value="${esc(S.name)}"></label>
-        <label>Room code<input id="room" class="code" ${embedded?'readonly':''} required maxlength="4" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="ABCD" value="${esc(roomCode)}"></label></div>
+        <label>Room code<input id="room" class="code${S.hello?.online?' online-code':''}" ${embedded?'readonly':''} required maxlength="8" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="${S.hello?.online?'ABCDEFGH':'ABCD'}" value="${esc(roomCode)}"></label></div>
         ${err}<button class="btn gold block" ${S.connected ? '' : 'disabled'}>${S.connected ? 'Choose character' : 'Connecting…'} ${JJ.icon('arrow')}</button>
       </form></div>
       <div class="strap">7 games <span>·</span> 3–16 players <span>·</span> One big screen</div>
@@ -124,16 +124,21 @@
     else if (a === 'join') { tryJoin(); }
     else if (window.CGact) window.CGact(a, v, t, e);
   });
+  function chooseCharacter() {
+    S.choosing = true;
+    S.tab = JJ.manifest.find(a => a.id === S.sel)?.tab || (JJ.manifest.some(a=>a.tab === 'One Piece') ? 'One Piece' : S.tab);
+    render();
+  }
   document.addEventListener('submit', (e) => {
     if (e.target.id === 'entry') {
       e.preventDefault();
       S.name = $('#name').value.trim();
       roomCode = $('#room').value.trim().toUpperCase();
-      S.err = !S.name ? 'Enter a name' : roomCode !== S.hello?.room ? 'Check the code on the host screen' : '';
-      if (!S.err) {
-        S.choosing = true;
-        S.tab = JJ.manifest.find(a => a.id === S.sel)?.tab || (JJ.manifest.some(a=>a.tab === 'One Piece') ? 'One Piece' : S.tab);
-      }
+      S.err = '';
+      if (!S.name) S.err = 'Enter a name';
+      else if (S.hello?.online) return api.send({t:'checkRoom',room:roomCode});
+      else if (roomCode !== S.hello?.room) S.err = 'Check the code on the host screen';
+      else return chooseCharacter();
       render(); return;
     }
     const f = e.target.closest('[data-form]'); if (!f) return;
@@ -161,8 +166,14 @@
         if(m.t==='musicResults')return songResult.results(m);
         if(m.t==='s')songResult.nowPlaying(m.playing);
         if (m.t === 'songResult') return songResult(m.error);
+        if (m.t === 'roomReady') {
+          S.hello.scene=m.scene;
+          S.taken=m.taken;
+          return chooseCharacter();
+        }
         if (m.t === 'hello') {
-          if (S.hello && S.hello.room !== m.room) { S.joined = false; S.choosing = false; S.state = null; roomCode = ''; }
+          if (m.online) m.room=roomCode;
+          if (!m.online && S.hello && S.hello.room !== m.room) { S.joined = false; S.choosing = false; S.state = null; roomCode = ''; }
           S.hello = m; S.taken = m.taken || []; S.connected = true;
           if (!params.has('r') && roomCode !== m.room) roomCode = '';
           // auto-reclaim after sleep / reconnect

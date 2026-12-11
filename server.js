@@ -12,11 +12,20 @@ const PUB = path.join(__dirname, 'public');
 const MAX_PLAYERS = 16;
 const SCENES = require('./public/shared/scenes');
 const { hostGate, songQueue } = require('./lib/party-host');
-const authenticate = hostGate(process.env.HOST_PASSWORD);
-const songs = songQueue();
-const playback = require('./lib/playback')(songs,send);
+const {randomBytes, randomInt} = require('node:crypto');
+const online = !!(process.env.PUBLIC_URL || process.env.RAILWAY_PROJECT_ID || process.env.NODE_ENV === 'production');
+const origin = online && new URL(process.env.PUBLIC_URL).origin;
+if (online && (!origin.startsWith('https://') || !process.env.PARTY_DB ||
+    (!process.env.HOST_PASSWORD_HASH && !(process.env.HOST_PASSWORD?.length >= 12)))) {
+  throw Error('Online hosting requires HTTPS PUBLIC_URL, PARTY_DB and host credentials');
+}
+const authenticate = hostGate(process.env.HOST_PASSWORD, process.env.HOST_PASSWORD_HASH);
+const storage = require('./lib/storage')(process.env.PARTY_DB);
+const saved = storage.initial;
+const songs = songQueue(saved.songs);
+const playback = require('./lib/playback')(songs,send,saved.volume);
 const search = require('./lib/music-search');
-const remote=require('./lib/remote')(()=>`http://${lanIPs()[0]||'localhost'}:${PORT}/remote.html`);
+const remote=require('./lib/remote')(()=>online ? origin+'/remote.html' : `http://${lanIPs()[0]||'localhost'}:${PORT}/remote.html`);
 const TICK_MS = 250;
 
 // ---------- games (plug-ins) ----------
@@ -58,18 +67,18 @@ const refreshAvatars = () => { AVATARS = loadAvatars(); AVATAR_BY_ID = Object.fr
 // ---------- room ----------
 const rand = (n) => Math.floor(Math.random() * n);
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const makeCode = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[rand(24)]).join('');
+const makeCode = () => Array.from({ length: online ? 8 : 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[randomInt(24)]).join('');
 const room = {
-  code: process.env.ROOM || makeCode(),
-  scene: SCENES[0].id,
+  code: saved.code || (!online && process.env.ROOM) || makeCode(),
+  scene: saved.scene || SCENES[0].id,
   mode: 'lobby', // lobby | picking | game | scores
   gameId: null,
   state: null,
-  players: new Map(), // id -> player
+  players: new Map((saved.players || []).map(p => [p.id, {...p, connected:false, ws:null}])),
   hosts: new Set(),
   toast: null,
 };
-let pidSeq = 1;
+let pidSeq = saved.nextId || 1;
 
 const pub = (p) => ({ id: p.id, name: p.name, avatar: p.avatar, color: p.color, score: p.score, connected: p.connected });
 const allPlayers = () => [...room.players.values()];
@@ -93,7 +102,7 @@ const ctx = {
 
 function startGame(id) {
   const g = GAMES[id];
-  if (!g) return;
+  if (!Object.hasOwn(GAMES,id)) return;
   const n = connected().length;
   if (n < g.min) { toast(`${g.name} needs at least ${g.min} players`); return; }
   if (g.max && n > g.max) { toast(`${g.name} supports up to ${g.max} players`); return; }
@@ -133,6 +142,7 @@ function playerState(p) {
 
 // dedupe sends: only push when the JSON changed (timers use absolute timestamps)
 function flush(force) {
+  storage.save(room, pidSeq, songs.items, playback.view().volume);
   const now = Date.now();
   const hs = JSON.stringify(Object.assign(hostState(), { now }));
   const hsKey = hs.replace(/"now":\d+/, '');
@@ -171,14 +181,24 @@ function serveFile(res, file) {
   });
 }
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
-  let p = decodeURIComponent(url.pathname);
+  res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options','SAMEORIGIN');
+  let p;
+  try {
+    p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (p.includes('\0')) throw Error();
+  } catch { res.writeHead(400); return res.end(); }
+  if (p === '/health') return res.end('ok');
   if (p === '/remote' || p === '/remote/') return serveFile(res,path.join(PUB,'remote.html'));
   if (p === '/player') return serveFile(res,path.join(PUB,'host/player.html'));
   if (p === '/host' || p === '/host/') return serveFile(res, path.join(PUB, 'host/index.html'));
   if (p === '/' || p === '/index.html') return serveFile(res, path.join(PUB, 'controller/index.html'));
   if (p === '/assets/avatars/manifest.json') { refreshAvatars(); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' }); return res.end(JSON.stringify(AVATARS)); }
   if (p === '/api/info') {
+    if (online) {
+      res.writeHead(200, {'Content-Type':'application/json', 'Cache-Control':'no-store'});
+      return res.end(JSON.stringify({online, remote:true, title:PARTY_NAME}));
+    }
     const ip = lanIPs()[0] || 'localhost';
     const joinUrl = `http://${ip}:${PORT}/?r=${room.code}`;
     const qr = await QRCode.toString(joinUrl, { type: 'svg', margin: 1, color: { dark: '#0b2540', light: '#ffffff' } });
@@ -197,13 +217,15 @@ wss.on('connection', (ws, req) => {
   const url = new URL(req.url, 'http://x');
   ws.isAlive = true;
   ws.on('pong', () => { ws.isAlive = true; });
+  ws.on('error', () => ws.terminate());
+  if (online && req.headers.origin !== origin) return ws.close(1008);
   if (req.headers.origin) {
     try {
       const origin = new URL(req.headers.origin);
       if (origin.host !== req.headers.host || !['http:', 'https:'].includes(origin.protocol)) return ws.close(1008);
     } catch { return ws.close(1008); }
   }
-  ws.localPlayer = ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
+  ws.localPlayer = !online && ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
     && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host);
   if (url.searchParams.get('role') === 'remote') return remote.connect(ws);
   if (url.searchParams.get('role') === 'speaker') {
@@ -219,9 +241,18 @@ wss.on('connection', (ws, req) => {
   onPlayerSocket(ws);
 });
 
+async function sendInvite(ws) {
+  const code = room.code;
+  const joinUrl = origin + '/?r=' + code;
+  const qr = await QRCode.toString(joinUrl, {type:'svg',margin:1});
+  if (room.hosts.has(ws) && room.code === code)
+    send(ws,{t:'hostInfo',info:{online, remote:true, title:PARTY_NAME, joinUrl, qr, shortUrl:new URL(origin).host}});
+}
+
 function onHost(ws, revoke) {
   room.hosts.add(ws);
-  if (ws.localPlayer) {playback.attach(ws);remote.attach(ws);}
+  if (online) sendInvite(ws);
+  if (online || ws.localPlayer) {playback.attach(ws);remote.attach(ws);}
   ws._last = null;
   const g = room.gameId && GAMES[room.gameId];
   flush(true);
@@ -258,7 +289,7 @@ function hostMsg(m) {
       if (room.mode === 'lobby' && SCENES.some(s => s.id === m.id) && room.scene !== m.id) {
         room.scene = m.id;
         // Guests still entering their names do not receive player state yet.
-        wss.clients.forEach(client => send(client, {t:'scene',id:room.scene}));
+        if (!online) wss.clients.forEach(client => send(client, {t:'scene',id:room.scene}));
       }
       break;
     case 'picking': if (room.mode !== 'game') room.mode = m.on ? 'picking' : 'lobby'; break;
@@ -266,6 +297,20 @@ function hostMsg(m) {
     case 'lobby': endGame('lobby'); break;
     case 'scores': if (room.mode !== 'game') room.mode = room.mode === 'scores' ? 'lobby' : 'scores'; break;
     case 'end': if (room.mode === 'game') { const gg = g; if (gg && gg.onEnd) gg.onEnd(ctx, room.state); endGame('scores'); } break;
+    case 'newParty':
+      if (!online || room.mode !== 'lobby') break;
+      for (const p of room.players.values()) {
+        send(p.ws,{t:'kicked'});
+        p.ws?.close();
+      }
+      room.players.clear();
+      room.hosts.forEach(h=>remote.fromScreen(h,{t:"unpairPhone"}));
+      room.code = makeCode();
+      room.scene = SCENES[0].id;
+      room.toast = null;
+      playback.reset();
+      room.hosts.forEach(sendInvite);
+      break;
     case 'resetScores': allPlayers().forEach((p) => (p.score = 0)); break;
     case 'kick': {
       const p = room.players.get(m.id);
@@ -282,10 +327,20 @@ async function searchMusic(ws,m) {
 }
 function onPlayerSocket(ws) {
   let player = null;
-  send(ws, { t: 'hello', scene: room.scene, title: PARTY_NAME, room: room.code, taken: takenAvatars(), mode: room.mode, count: room.players.size });
+  let misses = 0;
+  if (online) send(ws,{t:'hello',online,title:PARTY_NAME});
+  else send(ws, { t: 'hello', scene: room.scene, title: PARTY_NAME, room: room.code, taken: takenAvatars(), mode: room.mode, count: room.players.size });
   ws.on('message', (raw) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m) return;
+    if (online && !player && ['checkRoom','join','song','musicSearch'].includes(m.t)) {
+      const valid = typeof m.room === 'string' && m.room.trim().toUpperCase() === room.code;
+      if (!valid && ++misses >= 8) return ws.close(1008);
+      if (m.t === 'checkRoom') return send(ws, valid
+        ? {t:'roomReady', scene:room.scene, taken:takenAvatars()}
+        : {t:'err',code:'room',text:'Check the code on the host screen'});
+      if (!valid) m.room = '';
+    }
     if (m.t==='musicSearch') {
       if(!player && String(m.room||'').trim().toUpperCase()!==room.code)
         return send(ws,{t:'musicResults',error:'Enter the room code first.',request:Number(m.request)});
@@ -316,13 +371,13 @@ function onPlayerSocket(ws) {
     if (m.t === 'join') {
       if (player) return;
       if (String(m.room || '').toUpperCase() !== room.code) return send(ws, { t: 'err', code: 'room', text: 'Wrong room code' });
-      const name = String(m.name || '').trim().slice(0, 14);
+      const name = (typeof m.name === 'string' ? m.name : '').trim().slice(0, 14);
       if (!name) return send(ws, { t: 'err', code: 'name', text: 'Pick a name' });
       let existing = allPlayers().find((p) => p.name.toLowerCase() === name.toLowerCase());
       if (existing) {
         // Private results must only return to the same device during play.
-        if (room.mode === 'game' && existing.token !== m.token)
-          return send(ws, { t: 'err', code: 'name', text: 'That seat is reserved during the game' });
+        if ((online || room.mode === 'game') && existing.token !== m.token)
+          return send(ws, { t: 'err', code: 'name', text: online ? 'That name is reserved. Pick another name.' : 'That seat is reserved during the game' });
         if (existing.connected && existing.token !== m.token && existing.ws && existing.ws.readyState === 1)
           return send(ws, { t: 'err', code: 'name', text: 'That name is taken — pick another' });
         if (existing.ws && existing.ws !== ws) { try { existing.ws.close(); } catch {} }
@@ -333,11 +388,11 @@ function onPlayerSocket(ws) {
       } else {
         if (room.players.size >= MAX_PLAYERS) return send(ws, { t: 'err', code: 'full', text: 'Party is full (16 max)' });
         refreshAvatars();
-        const av = AVATAR_BY_ID[m.avatar];
-        if (!av) return send(ws, { t: 'err', code: 'avatar', text: 'Pick a character' });
+        const av = typeof m.avatar === 'string' && AVATAR_BY_ID[m.avatar];
+        if (typeof m.avatar !== 'string' || !Object.hasOwn(AVATAR_BY_ID,m.avatar)) return send(ws, { t: 'err', code: 'avatar', text: 'Pick a character' });
         if (takenAvatars().includes(av.id)) return send(ws, { t: 'err', code: 'avatar', text: 'Someone grabbed that character!' });
         const id = 'p' + pidSeq++;
-        player = { id, token: Math.random().toString(36).slice(2) + Date.now().toString(36), name, avatar: av.id, color: av.color, score: 0, connected: true, ws };
+        player = { id, token: randomBytes(24).toString('hex'), name, avatar: av.id, color: av.color, score: 0, connected: true, ws };
         room.players.set(id, player);
         send(ws, { t: 'joined', token: player.token, id });
         ctx.sound('bells');
@@ -345,7 +400,7 @@ function onPlayerSocket(ws) {
       flush(true);
       return;
     }
-    if (!player || !room.players.has(player.id)) return;
+    if (!player || player.ws !== ws || !room.players.has(player.id)) return;
     if (m.t === 'input') {
       const g = room.gameId && GAMES[room.gameId];
       if (g) { try { g.onInput(ctx, room.state, pub(player), m.d || {}); } catch (e) { console.error('onInput', e); } }
@@ -369,6 +424,7 @@ setInterval(() => {
 }, 15000);
 
 server.listen(PORT, '0.0.0.0', () => {
+  if (online) return console.log('Party online at',origin);
   const ips = lanIPs();
   console.log('\n🎄  Sush’s Christmas Party is running!\n');
   console.log(`   Room code : ${room.code}`);

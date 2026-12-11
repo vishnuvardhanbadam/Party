@@ -1,6 +1,6 @@
 (() => {
   JJ.hostPhone=({H,send,practice,scenes,render})=>{
-    const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    const local=location.protocol==='https:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
     const button=document.createElement('button'),dialog=document.createElement('dialog');
     button.className='phone-link';button.hidden=true;
     button.textContent='Phone remote';

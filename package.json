@@ -2,11 +2,12 @@
   "name": "jingle-jungle-party",
   "version": "1.0.0",
   "description": "Christmas party game hub: host on a laptop/TV, play on phones.",
+  "engines": {"node": "24.x"},
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "avatars": "node scripts/gen-avatars.js",
-    "test": "node test/gifts.js && node test/party-ui.js && node test/practice.js && node test/afterhours.js && node test/phone-flow.js && node test/paired-display.js && node test/remote-ui.js && node test/hosting.js && node test/smoke.js"
+    "test": "node test/gifts.js && node test/party-ui.js && node test/practice.js && node test/afterhours.js && node test/phone-flow.js && node test/paired-display.js && node test/remote-ui.js && node test/hosting.js && node test/online.js && node test/smoke.js"
   },
   "license": "MIT",
   "dependencies": {

@@ -10,7 +10,7 @@
   const send = (o) => H.api && H.api.send(o);
   window.HSend = (d) => send({ t: 'hostInput', ...d });
 
-  fetch('/api/info').then((r) => r.json()).then((i) => { H.info = i; render(); });
+  fetch('/api/info').then((r) => r.json()).then((i) => { if (!i.online) { H.info = i; render(); } });
 
   const icon = JJ.icon;
   const practice = JJ.practice(send, showToast, render);
@@ -38,8 +38,8 @@
     return `<main class="waiting" data-k="lobby">
       ${actions}
       <div class="welcome">${JJ.headline}${arrival?`<div class="hello-party" aria-live="polite" data-k="hello-${last?.id||0}">${last?av(last.avatar,'clamp(42px,6.5vh,78px)'):''}<span>${greeting}</span></div>`:scenes.caption()}
-        ${info ? `<div class="scan"><div class="ticket" data-keep>${info.qr}</div><div>
-          <strong>${arrival?'Scan to join the party':'Scan to join'}</strong><span>${info.ips.length ? JJ.esc(info.shortUrl) : 'Connect to Wi-Fi'}</span>
+        ${info ? `<div class="scan"><div class="ticket" data-k="qr-${esc(st.room)}" data-keep>${info.qr}</div><div>
+          <strong>${arrival?'Scan to join the party':'Scan to join'}</strong><span>${info.online || info.ips.length ? JJ.esc(info.shortUrl) : 'Connect to Wi-Fi'}</span>
           <small>Room code</small><b>${esc(st.room)}</b></div></div>` : ''}
         ${arrival?`<div class="arrival-invite">${track?'Now playing · '+esc(track.match||track.title):'Pick a character, then request a song from your phone.'}</div>`:''}
       </div>
@@ -47,6 +47,7 @@
         <div class="practice-tools"><div class="presence"><i></i>${ready ? ready + (ready === 1 ? ' guest here' : ' guests here') : 'Be the first to join'} <span>·</span> ${ready < 3 ? (3-ready) + (ready ? ' more to start' : ' to start') : 'Ready to play'}</div>
           ${phone.local?'<button data-host="playSeat">Play as host</button>':''}
           <button class="bot-add" data-host="addBot" ${st.players.length>=16?'disabled':''}>+ Add bot</button>
+          ${info?.online?'<button data-host="newParty">New party</button>':''}
           ${practice.count ? '<button data-host="clearBots">Clear bots</button>' : ''}
         </div>
         <div class="crew">${st.players.map(p => `<button class="seat ${p.connected?'':'away'}" data-k="${p.id}" data-host="kick" data-id="${p.id}" title="Remove ${esc(p.name)}">${av(p.avatar,'clamp(34px,6vh,76px)')}<span>${esc(p.name)}${p.connected?'':' · Offline'}</span></button>`).join('')}</div>
@@ -137,6 +138,12 @@
       case 'end': send({ t: 'end' }); break;
       case 'lobby': send({ t: 'lobby' }); break;
       case 'scores': send({ t: 'scores' }); break;
+      case 'newParty':
+        if (confirm('Remove everyone, clear scores and songs, and replace the guest code?')) {
+          H.info=null;
+          send({t:'newParty'});
+        }
+        break;
       case 'resetScores': if (confirm('Reset scores for everyone?')) send({ t: 'resetScores' }); break;
       case 'mute': JJ.sound.setMuted(!JJ.sound.muted); render(); break;
       case 'fs': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); break;
@@ -167,10 +174,11 @@
     H.api = JJ.connect('?role=host', {
       message(m) {
         if(access.handle(m)) return;
+        if(m.t==='hostInfo'){ H.info=m.info; render(); return; }
         if(['phoneCode','phoneStatus','phoneAction'].includes(m.t))return phone.message(m);
         if(m.t==='deck')return deck(m);
         if (m.t === 's') {
-          music(m.songs || [],m.playback,m.toast);
+          music(m.songs || [],m.playback,m.toast,m.room);
           // Older running rooms can still advertise the retired game until restart.
           m.games = m.games.filter(g => g.id !== 'crush');
           m.games.sort((a,b) => JJ.order.indexOf(a.id) - JJ.order.indexOf(b.id));
@@ -182,7 +190,7 @@
         else if (m.t === 'g' && H.st && HG[H.st.gameId] && HG[H.st.gameId].onEvent) HG[H.st.gameId].onEvent(m);
       },
       close() {
-        phone.close(); access.close(); music(null); deck(null); H.st = null;
+        phone.close(); access.close(); music(null); deck(null); H.st = null; if(H.info?.online) H.info=null;
         document.querySelector('.scene-picker')?.close();
         document.body.dataset.mode='signin';
         stage.replaceChildren(); dock.replaceChildren(); render();

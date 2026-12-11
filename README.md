@@ -1,19 +1,34 @@
 # Sush’s Christmas Party
 
-Seven games for a Christmas party. One laptop hosts on wifi, everybody plays on their phones, and a TV (or the laptop screen) shows the shared view.
+Seven games for a Christmas party. One shared screen shows the games and plays music. Everyone, including the host, can play on their phones.
+
+## Online hosting
+
+Run one Node 24 instance with `npm start`. Mount persistent storage at `/data` and set `PARTY_DB=/data/party.sqlite`, `NODE_ENV=production` and `PUBLIC_URL` to the public HTTPS origin. Configure the platform to forward WebSockets and route traffic to `PORT`. The health endpoint is `/health`.
+
+Set a private, randomly generated `HOST_PASSWORD` of at least 12 characters in the service settings, or use `HOST_PASSWORD_HASH` (a 16-byte salt and 32-byte Node scrypt digest, both hexadecimal and separated by a colon). Keep credentials out of Git.
+
+1. Sign in at `/host` on one device connected to the speakers. Keep the tab open. YouTube streams directly to this browser. Use **Start audio** if prompted.
+2. Guests scan the lobby QR or open `/` and enter the eight-letter room code. Treat the QR and code as invitations.
+3. Select **Phone remote** to pair one phone at `/remote.html`. Choose **Play as host** there to join with a private player screen. Guests and the remote can use separate networks.
+4. Use **New party** in the lobby to clear players, scores and songs, disconnect the phone and replace the guest code.
+
+SQLite retains the current roster, reconnect tokens, scores, room code, scene, volume and song queue. On restart, sign in and pair the phone again. The app returns to the lobby. An unfinished round, private answers, votes and playback position are not saved.
+
+## Local hosting
 
 - **Host screen:** `http://localhost:3000/host` — big screen, QR code, room code, scoreboard.
 - **Phones:** `http://<laptop-ip>:3000` (or just scan the QR code).
 - The games, scenes and music request queue work over the local network. YouTube Music search and embedded YouTube playback need internet access on the host computer.
 
-## Setup
+### Setup
 
 ```bash
 npm install
 npm start            # prints your LAN address + room code
 ```
 
-Open `http://localhost:3000/host` on the computer connected to your speakers. The default password `12345678` is prefilled and visible on the host form. Change it at setup for a private room. Only the server computer can set it. Keep this browser tab open. Press **F** for fullscreen and have everyone scan the QR code.
+Open `http://localhost:3000/host` on the computer connected to your speakers. Choose a password at setup. Only the server computer can set it. Keep this browser tab open. Press **F** for fullscreen and have everyone scan the QR code.
 
 One host connection can control the room. Reloading in the same tab restores your session. To switch devices, open **Songs** and choose **Sign out of hosting**. The password, requests and room state expire when the server stops. You can set `HOST_PASSWORD` in your environment before launch to skip password creation. Use trusted Wi-Fi because this server runs over HTTP.
 Set `PORT=8080 npm start` to change the port, or `ROOM=XMAS npm start` to pin the room code (otherwise a new random one is generated on each start).

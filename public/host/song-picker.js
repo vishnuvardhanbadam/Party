@@ -14,7 +14,7 @@
 
   // Search privately from either device using the existing music catalogue
   // endpoint. No player seat is created. Playback always goes through the host.
-  function queryRoom(message,done){
+  function queryRoom(room,message,done){
     const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
     const timer=setTimeout(()=>finish({error:'No reply. Check Wi-Fi or try a YouTube link.'}),11500);
     function stop(){
@@ -26,7 +26,7 @@
     ws.onclose=()=>finish({error:'Disconnected. Try again.'});
     ws.onmessage=e=>{
       const m=JSON.parse(e.data);
-      if(m.t==='hello')ws.send(JSON.stringify({...message,room:m.room}));
+      if(m.t==='hello')ws.send(JSON.stringify({...message,room:room||m.room}));
       if(m.t==='musicResults' || m.t==='songResult')finish(m);
     };
     return stop;
@@ -41,7 +41,7 @@
       </form><output role="status" aria-live="polite"></output><div class="track-results"></div>`;
     const form=container.querySelector('form'),input=form.querySelector('input');
     const results=container.querySelector('.track-results'),note=container.querySelector('output');
-    let songs=[],playback,choices=[],pending,timeout,cancel;
+    let room,songs=[],playback,choices=[],pending,timeout,cancel;
     function status(text){note.textContent=text;}
     function render(){
       results.innerHTML=choices.map(({title,video},i)=>{
@@ -80,7 +80,7 @@
       if(/https?:\/\//i.test(query))return status('Use a YouTube or YouTube Music song link.');
       if(query.length<2 || query.length>120)return status('Enter a song or artist using 2–120 characters.');
       status('Searching YouTube Music…');
-      cancel=queryRoom({t:'musicSearch',request:1,query},m=>{
+      cancel=queryRoom(room,{t:'musicSearch',request:1,query},m=>{
         cancel=null;
         choices=(m.results||[]).filter(r=>validVideo(r.video));
         status(m.error || (choices.length?'':'No recordings found. Try a YouTube link.'));
@@ -132,14 +132,15 @@
       if(playback.direct)return send({t:'hostTrack',action,title,link});
       if(songs.some(s=>s.video===video))return sync();
       pending.waiting=true;
-      cancel=queryRoom({t:'song',title,link},m=>{
+      cancel=queryRoom(room,{t:'song',title,link},m=>{
         cancel=null;
         if(m.error)return finish(m.error);
         pending.waiting=false;sync();
       });
     };
     let lastError;
-    return (items,state,toast)=>{
+    return (items,state,toast,code)=>{
+      room=code;
       songs=items||[];playback=state;
       if(!items || !state){clear();finish('');return;}
       if(toast?.source==='hostTrack' && toast.id!==lastError){

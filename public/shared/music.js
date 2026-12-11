@@ -18,7 +18,7 @@
     button.setAttribute('aria-label',button.title);
     button.innerHTML=icon+'<span>Suggest a song</span>';
     panel.innerHTML=head('Suggest a song')+`<form class="song-form">
-      <output class="playing"></output><label class="song-room">Room code<input class="field" autocomplete="off" maxlength="4" name="code" autocapitalize="characters"></label>
+      <output class="playing"></output><label class="song-room">Room code<input class="field" autocomplete="off" maxlength="8" name="code" autocapitalize="characters"></label>
       <label>Song and artist<input class="field" name="song" maxlength="120" placeholder="Last Christmas — Wham!"></label>
       <button type="button" class="btn ghosty" data-find>Find recording</button><div class="song-options"></div>
       <label>YouTube Music link <small>Optional</small><input class="field" name="link" maxlength="500" type="url" placeholder="https://music.youtube.com/watch?…" autocomplete="off"></label>
@@ -92,7 +92,7 @@
 
   JJ.hostMusic=(send,handoff,soundCheck)=>{
     let songs=[],history='',state;
-    const local=!!handoff && ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    const local=!!handoff && (location.protocol==='https:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
     button.title='Songs';
     button.setAttribute('aria-label',button.title);
     panel.innerHTML=head('Songs')+`<section class="host-picker"></section><div id="requests"></div><output aria-live="polite"></output>
@@ -148,8 +148,8 @@
         ${approved?'':`<button class="btn gold" data-decision="approve" data-id="${s.id}" ${s.finding?'disabled':''}>Approve</button>`}
         <button class="btn ghosty" data-decision="remove" data-id="${s.id}">${approved?'Remove':'Decline'}</button></article>`).join('');
     }
-    return (data,playback,toast)=>{
-      picker(data,playback,toast);
+    return (data,playback,toast,room)=>{
+      picker(data,playback,toast,room);
       button.hidden=!data;
       if(!data){panel.close();list.replaceChildren();songs=[];history='';return;}
       const key=JSON.stringify([data,playback]);

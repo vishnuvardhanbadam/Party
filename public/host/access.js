@@ -7,9 +7,9 @@
       JJ.showScene('winter','signin');
       const heading=m.setup?'Set your host password':'Host sign-in';
       stage.innerHTML=`<div class="host-login"><h1>${heading}</h1>
-        <p>${m.waiting?'Open this party on the host computer at localhost first.':m.setup?'Use at least eight characters. This password lasts until the party server restarts.':'Already hosting on the Mac? Choose Phone remote there to pair one phone.'}</p>
-        <form><input class="field" aria-label="Host password" type="password" maxlength="128" placeholder="Host password" value="12345678" required autocomplete="${m.setup?'new-password':'current-password'}" ${m.waiting?'hidden disabled':''}>
-          ${m.waiting?'':'<small>Default password · 12345678</small>'}<output role="alert">${JJ.esc(m.error)}</output>
+        <p>${m.waiting?'Open this party on the host computer at localhost first.':m.setup?'Use at least eight characters. This password lasts until the party server restarts.':'Already hosting on another screen? Choose Phone remote there to pair one phone.'}</p>
+        <form><input class="field" aria-label="Host password" type="password" maxlength="128" placeholder="Host password" required autocomplete="${m.setup?'new-password':'current-password'}" ${m.waiting?'hidden disabled':''}>
+          <output role="alert">${JJ.esc(m.error)}</output>
           <button class="btn gold">${m.waiting?'Check again':m.setup?'Start hosting':'Sign in'}</button></form>
         <a href="/remote.html" class="btn ghosty">Pair my phone</a>
         <a href="/">Join as a guest</a></div>`;

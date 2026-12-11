@@ -25,7 +25,7 @@
       <img src="/assets/christmas-party.webp" alt="Christmas Party">
       <div class="eyebrow">Sush’s Christmas Party</div>
       <h1>Phone remote</h1>
-      <p>On your Mac, open the host screen and tap <b>Phone remote</b>. Enter the six digits shown there.</p>
+      <p>On your display, open the host screen and tap <b>Phone remote</b>. Enter the six digits shown there.</p>
       <form id="pair"><input class="field" name="pin" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required aria-label="Pairing code">
       <button class="btn gold">Connect to screen</button></form><output role="alert">${esc(error)}</output>
       <a href="/">Join as a player</a></section>`;
@@ -132,12 +132,12 @@
     if(!paired||m.t!=='phoneState')return;
     if(m.data.mode==='game' && state?.mode!=='game'||m.data.mode==='scores'&&state?.mode!=='scores')tab='party';
     state=m.data;
-    music(state.songs,state.playback,state.toast);
+    music(state.songs,state.playback,state.toast,state.room);
     render();
   }
   fetch('/api/info').then(r=>r.json()).then(info=>{
     const host=info.remote?location.host:location.hostname+':'+(Number(location.port)+1);
     api=JJ.connect('?role=remote',{message,close(){paired=false;state=null;music(null);root.innerHTML='<p>Reconnecting to the party…</p>';}},host);
     JJ.loadManifest().then(render);
-  }).catch(()=>{root.innerHTML='<p>Check that you’re on the same Wi-Fi as the Mac.</p><a href="/remote.html">Try again</a>';});
+  }).catch(()=>{root.innerHTML='<p>Check your connection.</p><a href="/remote.html">Try again</a>';});
 })();
