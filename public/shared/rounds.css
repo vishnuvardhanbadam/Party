@@ -66,10 +66,6 @@
   .waiting .mast {flex-wrap:wrap;justify-content:center;padding:14px 8px}
   .waiting .mast nav {width:100%;justify-content:center}
   .waiting .mast .brand {max-width:100%}
-  .ticket {height:32vw}
-  .scan {gap:14px;padding:12px 18px 12px 12px;border-radius:22px}
-  .scan strong {font-size:22px}
-  .scan span {font-size:14px}
   .library header h2 {font-size:24px}
   .library header>span {font-size:13px}
   .synopsis {flex-direction:column;gap:12px}
@@ -98,8 +94,7 @@
 
 /* Christmas edition */
 .mast .brand svg {color:#ffdfae;filter:drop-shadow(0 0 8px #ff99557d)}
-.scan,.credentials {border-color:#fce4b84d}
-.scan small {color:#ffdda2}
+.credentials {border-color:#fce4b84d}
 .library .boxart[aria-pressed=true] {outline-color:#ffe1ae;box-shadow:0 0 40px #ff974451}
 @media(min-aspect-ratio:6/5) {
   .shelf:has(.boxart:last-child:nth-child(7)) {grid-template-columns:repeat(8,1fr)}

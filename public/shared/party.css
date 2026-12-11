@@ -57,14 +57,10 @@ body[data-scene=arrivals] #snow {width:100vw;height:100dvh;opacity:.76;mask-imag
 body[data-scene=arrivals] :is(.entry,.waiting) .mast {background:linear-gradient(180deg,#020a20eb,#020a2077 75%,transparent);text-shadow:0 1px 6px #02061a}
 body[data-scene=arrivals] .waiting .mast nav button:not(.browse){background:#03102788;backdrop-filter:blur(9px)}
 body[data-scene=arrivals] .waiting .mast nav button:not(.browse):hover{background:#203456}
-body[data-scene=arrivals] .waiting .scan,body[data-scene=arrivals] .credentials {
+body[data-scene=arrivals] .credentials {
   border:1px solid #ffdfa082;background:linear-gradient(135deg,#172f61eb,#061738ed 80%);
   box-shadow:inset 0 1px #fff2,0 12px 48px #010a2866,0 0 35px #ffaa4112
 }
-body[data-scene=arrivals] .scan b{color:#ffe1a0}
-body[data-scene=arrivals] .scan small{color:#f1f3ff}
-body[data-scene=arrivals] .scan strong{font-size:clamp(21px,3.05vh,42px)}
-body[data-scene=arrivals] .scan span{margin-bottom:1.8vh}
 body[data-scene=arrivals] .roster{background:linear-gradient(transparent,#010b24d9);padding-bottom:2.5vh}
 body[data-scene=arrivals] .hello-party{max-width:min(94vw,750px);line-height:1.18;color:#fff0cb;letter-spacing:-.025em;font:italic 600 clamp(26px,4.3vh,68px)/1.16 Georgia,serif;text-wrap:balance}
 .hello-party::before,.hello-party::after{content:'';width:.48em;height:.65em;background:#ffdb80;flex:none;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 65%,50% 100%,38% 65%,0% 50%,38% 35%)}
@@ -80,11 +76,6 @@ body[data-scene=arrivals] #app .screen[data-k=lobby]{overflow-y:auto;justify-con
  body[data-scene=arrivals] .waiting .holiday-title{width:min(41vw,54vh,920px)}
  body[data-scene=arrivals] .waiting:has(.seat) .holiday-title{width:min(40vw,46vh,840px)}
  body[data-scene=arrivals] .waiting:has(.seat:nth-child(9)) .holiday-title{width:min(36vw,40vh,780px)}
- body[data-scene=arrivals] .waiting .scan{gap:1.6vw;padding:1.65vh 2.1vw 1.65vh 1.65vh}
- body[data-scene=arrivals] .waiting .ticket{height:clamp(134px,min(22vh,14vw),295px);padding:9px}
- body[data-scene=arrivals] .waiting .scan strong{font-size:min(2vw,3.2vh,44px)}
- body[data-scene=arrivals] .waiting .scan span{font-size:clamp(14px,min(1.35vw,2vh),25px)}
- body[data-scene=arrivals] .waiting .scan b{font-size:clamp(31px,min(3.7vw,5.5vh),76px)}
  body[data-scene=arrivals].display-only .waiting .holiday-title{width:min(43vw,73vh,1020px)}
  body[data-scene=arrivals].display-only .waiting .welcome{gap:3vh;padding-bottom:8vh}
 }
@@ -93,8 +84,6 @@ body[data-scene=arrivals] #app .screen[data-k=lobby]{overflow-y:auto;justify-con
  body[data-scene=arrivals] .winter-scene::before,body[data-scene=arrivals] .winter-scene::after{height:min(68vw,34vh);margin-top:9vh;mask-image:linear-gradient(transparent,#000 16%,#000 73%,transparent)}
  body[data-scene=arrivals] :is(.waiting,.entry) .welcome{padding-top:min(43vw,23vh);gap:2vh;padding-bottom:1vh}
  body[data-scene=arrivals] .waiting .holiday-title,body[data-scene=arrivals] .entry .holiday-title{width:min(80vw,58vh)}
- body[data-scene=arrivals] .waiting .scan strong{font-size:clamp(16px,4.7vw,28px)}
- body[data-scene=arrivals] .waiting .scan span{font-size:clamp(12px,3.3vw,18px)}
  body[data-scene=arrivals] .entry .credentials{gap:12px}
  body[data-scene=arrivals] .entry .strap{padding:12px 6px 16px}
  body[data-scene=arrivals] .waiting .roster{padding-bottom:75px}

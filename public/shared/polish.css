@@ -75,15 +75,14 @@ body[data-mode=game] #stage {padding:3vh 0 85px}
   background:radial-gradient(ellipse 5% 50%,#fff,transparent),radial-gradient(ellipse 50% 5%,#fff,transparent),radial-gradient(closest-side,#fff9c9,transparent 60%);
   transform:translate(-50%,-50%);opacity:.68;filter:drop-shadow(0 0 7px #ffcc64)}
 .holiday-title .glint:last-child {left:88.1%;top:79.5%}
-.scan,.credentials {border:1px solid #cee3ff3b;background:linear-gradient(140deg,#719fff24,#0c183675 83%);box-shadow:inset 0 1px #ffffff0d,0 20px 70px #0003;backdrop-filter:blur(24px);border-radius:30px;text-align:left}
-.scan {display:flex;align-items:center;gap:clamp(22px,2vw,40px);padding:clamp(14px,2vh,25px) clamp(26px,3vw,52px) clamp(14px,2vh,25px) clamp(14px,2vh,25px)}
-.ticket {height:clamp(146px,min(23vh,15vw),308px);aspect-ratio:1;background:white;padding:7px;border-radius:18px}
-.ticket svg {display:block;width:100%;height:100%}
-.scan strong,.scan b,.scan small,.scan span {display:block}
-.scan strong {font-size:clamp(25px,3.5vh,46px);letter-spacing:-.045em}
-.scan span {font-size:clamp(15px,2vh,26px);color:#d3e1ff;margin:5px 0 2.4vh}
-.scan small,.kicker {color:#c0d8ff;letter-spacing:.16em;font-size:clamp(11px,1.45vh,18px);text-transform:uppercase;font-weight:500}
-.scan b {font-size:clamp(34px,5.5vh,68px);letter-spacing:.09em;line-height:1.1;margin-top:4px}
+.scan {
+  width:clamp(148px,min(26vh,42vw),360px);aspect-ratio:1;flex:none;
+  display:grid;place-items:center;background:white;border-radius:9%;
+  box-shadow:0 0 0 2px #ffe3aa,0 10px 32px #010a2866
+}
+.scan svg {display:block;width:86%;height:86%}
+.credentials {border:1px solid #cee3ff3b;background:linear-gradient(140deg,#719fff24,#0c183675 83%);box-shadow:inset 0 1px #ffffff0d,0 20px 70px #0003;backdrop-filter:blur(24px);border-radius:30px;text-align:left}
+.kicker {color:#c0d8ff;letter-spacing:.16em;font-size:clamp(11px,1.45vh,18px);text-transform:uppercase;font-weight:500}
 .roster,.strap {flex:none;padding:1vh 4vw 4vh;min-height:10vh;display:flex;align-items:center;justify-content:center;color:#cfddf5;font-size:clamp(15px,2vh,23px);letter-spacing:-.015em}
 .roster {flex-direction:column}
 .presence {display:flex;align-items:center;gap:10px}
@@ -96,11 +95,11 @@ body[data-mode=game] #stage {padding:3vh 0 85px}
 .seat.away {opacity:.4}
 .credentials {width:min(430px,88vw);display:grid;gap:16px;padding:20px}
 .fields {display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+.fields label:only-child {grid-column:1/-1}
 .fields label {font-size:14px;font-weight:500;min-width:0}
 .fields input {display:block;border-radius:14px;width:100%;padding:15px;font-size:18px;color:white;background:#0003;border:1px solid var(--line);margin-top:8px}
 .fields:has(.online-code) {grid-template-columns:1fr 1.15fr}
 .fields .online-code {font-size:16px;letter-spacing:.04em;padding-inline:8px}
-.scan span {overflow-wrap:anywhere}
 .fields .code {text-transform:uppercase;letter-spacing:.14em;font-weight:600}
 .err {color:#ffb9c8;font-size:15px;text-align:center}
 .err:empty {display:none}

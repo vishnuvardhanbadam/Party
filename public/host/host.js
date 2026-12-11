@@ -38,10 +38,8 @@
     return `<main class="waiting" data-k="lobby">
       ${actions}
       <div class="welcome">${JJ.headline}${arrival?`<div class="hello-party" aria-live="polite" data-k="hello-${last?.id||0}">${last?av(last.avatar,'clamp(42px,6.5vh,78px)'):''}<span>${greeting}</span></div>`:scenes.caption()}
-        ${info ? `<div class="scan"><div class="ticket" data-k="qr-${esc(st.room)}" data-keep>${info.qr}</div><div>
-          <strong>${arrival?'Scan to join the party':'Scan to join'}</strong><span>${info.online || info.ips.length ? JJ.esc(info.shortUrl) : 'Connect to Wi-Fi'}</span>
-          <small>Room code</small><b>${esc(st.room)}</b></div></div>` : ''}
-        ${arrival?`<div class="arrival-invite">${track?'Now playing · '+esc(track.match||track.title):'Pick a character, then request a song from your phone.'}</div>`:''}
+        ${info?.qr ? `<div class="scan" role="img" aria-label="Scan to join the party" data-k="qr-${esc(st.room)}" data-keep>${info.qr}</div>` : ''}
+        ${arrival && track ? `<div class="arrival-invite">Now playing · ${esc(track.match||track.title)}</div>` : ''}
       </div>
       <footer class="roster">
         <div class="practice-tools"><div class="presence"><i></i>${ready ? ready + (ready === 1 ? ' guest here' : ' guests here') : 'Be the first to join'} <span>·</span> ${ready < 3 ? (3-ready) + (ready ? ' more to start' : ' to start') : 'Ready to play'}</div>

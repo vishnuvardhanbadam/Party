@@ -9,7 +9,7 @@ Run one Node 24 instance with `npm start`. Mount persistent storage at `/data` a
 Set a private, randomly generated `HOST_PASSWORD` of at least 12 characters in the service settings, or use `HOST_PASSWORD_HASH` (a 16-byte salt and 32-byte Node scrypt digest, both hexadecimal and separated by a colon). Keep credentials out of Git.
 
 1. Sign in at `/host` on one device connected to the speakers. Keep the tab open. YouTube streams directly to this browser. Use **Start audio** if prompted.
-2. Guests scan the lobby QR or open `/` and enter the eight-letter room code. Treat the QR and code as invitations.
+2. Guests scan the lobby QR, enter their name and pick a character. For manual entry, the paired phone shows the room code.
 3. Select **Phone remote** to pair one phone at `/remote.html`. Choose **Play as host** there to join with a private player screen. Guests and the remote can use separate networks.
 4. Use **New party** in the lobby to clear players, scores and songs, disconnect the phone and replace the guest code.
 
@@ -17,7 +17,7 @@ SQLite retains the current roster, reconnect tokens, scores, room code, scene, v
 
 ## Local hosting
 
-- **Host screen:** `http://localhost:3000/host` — big screen, QR code, room code, scoreboard.
+- **Host screen:** `http://localhost:3000/host` — big screen, QR code, scoreboard.
 - **Phones:** `http://<laptop-ip>:3000` (or just scan the QR code).
 - The games, scenes and music request queue work over the local network. YouTube Music search and embedded YouTube playback need internet access on the host computer.
 
@@ -63,7 +63,7 @@ Choose **Scenes → White Elephant**. When someone takes a gift, tap their name 
 On the Mac or paired phone, open **Songs → Pick a song**. Search by song or artist, or paste a YouTube Music or YouTube link. **Play now** replaces the current song and keeps the rest of the queue. **Add to queue** plays the selection after approved songs, or starts it if the player is idle. Neither action needs guest approval. Choosing an existing request keeps the guest’s name.
 
 
-Guests can tap the music note on the phone at any time, even before choosing a character. Enter a title and artist or paste a track link from YouTube Music. Before joining, use the room code from the host screen. Guest names and pending requests are visible to the host, so anyone watching the host display can also see them when the panel opens.
+Guests can tap the music note on the phone at any time, even before choosing a character. Enter a title and artist or paste a track link from YouTube Music. Scanning the QR fills in the invitation for song requests too. Guest names and pending requests are visible to the host, so anyone watching the host display can also see them when the panel opens.
 
 Choose **Find recording** to select a specific version. The server sends search text and title-only requests to YouTube Music via the unofficial `ytmusic-api` library. Pasting a YouTube link also works when search is unavailable.
 

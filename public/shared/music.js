@@ -27,8 +27,8 @@
     const form=panel.querySelector('form');
     let timeout;
     button.onclick=()=>{
-      const {joined,room}=status();
-      panel.querySelector('.song-room').hidden=joined;
+      const {joined,invited,room}=status();
+      panel.querySelector('.song-room').hidden=joined || invited;
       form.elements.code.value=room;
       form.querySelector('output[aria-live]').value='';
       panel.showModal();

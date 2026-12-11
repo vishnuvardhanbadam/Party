@@ -7,7 +7,7 @@ body:not([data-scene=winter]) .winter-scene {
 body[data-scene=music] #snow {filter:hue-rotate(69deg)}
 body[data-scene=drinks] #snow {filter:hue-rotate(184deg);opacity:.72}
 body[data-scene=gifts] #snow {filter:hue-rotate(-71deg);opacity:.78}
-body:is([data-scene=gifts],[data-scene=music],[data-scene=drinks]) :is(.credentials,.scan) {background:linear-gradient(145deg,#ffffff15,var(--scene-base));border-color:color-mix(in srgb,var(--scene-color) 34%,transparent)}
+body:is([data-scene=gifts],[data-scene=music],[data-scene=drinks]) .credentials {background:linear-gradient(145deg,#ffffff15,var(--scene-base));border-color:color-mix(in srgb,var(--scene-color) 34%,transparent)}
 .scene-switch,.qr-toggle {border:1px solid #ffffff36;border-radius:99px;font-size:14px;padding:11px 15px;white-space:nowrap;display:flex;align-items:center;gap:6px;background:#050b1888}
 .scene-switch:hover,.qr-toggle:hover {background:#ffffff23}
 .scene-switch i {width:8px;height:8px;background:var(--scene-color);border-radius:50%;box-shadow:0 0 12px var(--scene-color)}

@@ -23,7 +23,7 @@
         <button aria-label="Close scenes" class="util" data-close>×</button></header>
         <div class="scene-options">${JJ.scenes.map((s,i)=>`<button data-scene-id="${s.id}" aria-pressed="${s===active}">
           <img src="/assets/${s.art}.webp" alt=""><span>${s.name}<kbd>${i+1}</kbd></span></button>`).join('')}</div>
-        <p>Use 1–6 to switch scenes and Q to show or hide the join code.</p>`;
+        <p>Use 1–6 to switch scenes and Q to show or hide the QR code.</p>`;
       dialog.showModal();
       dialog.querySelector('[aria-pressed=true]').focus();
     }
@@ -53,7 +53,7 @@
       controls() {
         return `<button class="scene-switch" data-host="scenes" aria-haspopup="dialog" title="Switch party scene (S)">
           <i></i>Scenes <span>· ${active.name}</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.8"/></svg>
-          </button>`+(active.id==='gifts'?'':`<button class="qr-toggle"  data-host="showQR" title="Toggle join code (Q)">${display?'Show QR':'Hide QR'}</button>`);
+          </button>`+(active.id==='gifts'?'':`<button class="qr-toggle"  data-host="showQR" title="Toggle QR code (Q)">${display?'Show QR':'Hide QR'}</button>`);
       },
       whiteElephant(players=[]) {
         const choices=players.filter(p=>p.connected).map(p=>{

@@ -15,13 +15,14 @@
     if(embedded)window.parent.postMessage({t:'seatIdentity',id},location.origin);
   }
   document.body.classList.toggle('host-seat',embedded);
+  let invited = !!params.get('r');
   let roomCode = (params.get('r') || LS('room') || '').toUpperCase();
 
 
   const S = { joined: false, hello: null, state: null, tab: 'animals', sel: LS('avatar') || null, name: LS('name') || '', err: '', taken: [], connected: false };
   let api;
   const songResult = JJ.requestMusic(m=>api.send(m),()=>({
-    joined:S.joined,room:roomCode,online:api?.open
+    joined:S.joined,invited,room:roomCode,online:api?.open
   }));
   const ctxFor = () => ({ me: S.state && S.state.me, players: (S.state && S.state.players) || [], send: sendInput, state: S.state });
   function sendInput(d) { JJ.haptic(10); api.send({ t: 'input', d }); }
@@ -50,13 +51,13 @@
       <form id="entry" class="credentials">
         ${embedded?'<h2 class="guest-welcome">Play as host</h2>':S.hello?.scene==='arrivals'?'<h2 class="guest-welcome">So glad you’re here!</h2>':''}
         <div class="fields"><label>Your name<input id="name" required maxlength="14" autocomplete="off" autocapitalize="words" placeholder="Alex" value="${esc(S.name)}"></label>
-        <label>Room code<input id="room" class="code${S.hello?.online?' online-code':''}" ${embedded?'readonly':''} required maxlength="8" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="${S.hello?.online?'ABCDEFGH':'ABCD'}" value="${esc(roomCode)}"></label></div>
+        ${invited ? '' : `<label>Room code<input id="room" class="code${S.hello?.online?' online-code':''}" ${embedded?'readonly':''} required maxlength="8" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="${S.hello?.online?'ABCDEFGH':'ABCD'}" value="${esc(roomCode)}"></label>`}</div>
         ${err}<button class="btn gold block" ${S.connected ? '' : 'disabled'}>${S.connected ? 'Choose character' : 'Connecting…'} ${JJ.icon('arrow')}</button>
       </form></div>
       <div class="strap">7 games <span>·</span> 3–16 players <span>·</span> One big screen</div>
     </main>`;
     return `<main class="wardrobe" data-k="wardrobe">
-      <button class="backlink" data-act="edit">${JJ.icon('back')} ${esc(S.name)} · ${esc(roomCode)}</button>
+      <button class="backlink" data-act="edit">${JJ.icon('back')} ${esc(S.name)}${invited ? '' : ' · '+esc(roomCode)}</button>
       <h1>Pick your character</h1><p>All packs are free</p>
       <div class="tabs scroll">${tabs.map(t => `<button class="tab" aria-pressed="${S.tab===t}" data-act="tab" data-v="${esc(t)}">${esc(tl[t]||t)}</button>`).join('')}</div>
       <div class="avgrid scroll" data-pack="${esc(S.tab)}" data-k="${esc(S.tab)}">${JJ.manifest.filter(a=>a.tab===S.tab).map(a =>
@@ -133,11 +134,11 @@
     if (e.target.id === 'entry') {
       e.preventDefault();
       S.name = $('#name').value.trim();
-      roomCode = $('#room').value.trim().toUpperCase();
+      if (!invited) roomCode = $('#room').value.trim().toUpperCase();
       S.err = '';
       if (!S.name) S.err = 'Enter a name';
       else if (S.hello?.online) return api.send({t:'checkRoom',room:roomCode});
-      else if (roomCode !== S.hello?.room) S.err = 'Check the code on the host screen';
+      else if (roomCode !== S.hello?.room) { invited = false; S.err = 'Scan the current QR code to join.'; }
       else return chooseCharacter();
       render(); return;
     }
@@ -189,7 +190,9 @@
         } else if (m.t === 's') {
           S.state = m; S.taken = m.taken || S.taken; if (m.me) S.joined = true; render();
         } else if (m.t === 'err') {
-          S.err = m.text; if (['name','room'].includes(m.code)) { S.choosing = false; LS('token', ''); }
+          if (m.code === 'room') invited = false;
+          S.err = m.code === 'room' ? 'Scan the current QR code to join.' : m.text;
+          if (['name','room'].includes(m.code)) { S.choosing = false; LS('token', ''); }
           if (S.joined) { S.joined = false; }
           seatIdentity(null);
           render();
