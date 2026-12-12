@@ -48,7 +48,7 @@
       }
       if(!paired)return;
       const {room,scene,mode,gameId,games,players,playback,songs,view,toast}=s;
-      const data={room,scene,mode,gameId,games,players,playback:{...playback,expanded:deck?.expanded},songs,toast,playInvite,muted:JJ.sound.muted,bots:practice.count,
+      const data={room,scene,mode,gameId,games,players,gifts:s.gifts,narratorId:view?.narratorId,playback:{...playback,expanded:deck?.expanded},songs,toast,playInvite,muted:JJ.sound.muted,bots:practice.count,
         qr:!document.body.classList.contains('display-only'),selected:games[H.sel]?.id,
         phase:view?.phase,controls:controlsFor(s)};
       const key=JSON.stringify(data);
@@ -83,7 +83,7 @@
             send({t:'scene',id:a.id});
           }break;
         case 'qr': if(s.mode==='lobby'&&s.scene!=='gifts')scenes.toggle();break;
-        case 'steal': if(s.mode==='lobby'&&s.scene==='gifts'&&typeof a.name==='string')scenes.steal(a.name);break;
+        case 'gift': if(s.mode==='lobby'&&s.scene==='gifts')send(a);break;
         case 'mute': JJ.sound.setMuted(!JJ.sound.muted);render();break;
         case 'bots': if(idle && Number.isInteger(a.count) && a.count>0 && a.count<=16)practice.add(a.count);break;
         case 'clearBots': if(idle)practice.clear();break;

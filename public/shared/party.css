@@ -88,43 +88,4 @@ body[data-scene=arrivals] #app .screen[data-k=lobby]{overflow-y:auto;justify-con
  body[data-scene=arrivals] .entry .strap{padding:12px 6px 16px}
  body[data-scene=arrivals] .waiting .roster{padding-bottom:75px}
 }
-
-/* The host cues a single, temporary announcement for a real-world steal. */
-.steal-stage {margin:auto;display:grid;justify-items:center;align-content:center;gap:4vh;padding:3vh 0 11vh}
-.steal-stage h1 {font:700 clamp(52px,min(7.7vw,12vh),160px)/.97 Georgia,serif;letter-spacing:-.055em;color:#fff1cf;text-shadow:0 5px 28px #0008}
-.steal-stage .btn.gold {color:#411f03;background:linear-gradient(#fff0b2,#ffbd53);box-shadow:inset 0 -3px #b56617,0 5px 28px #ffa42230;font-size:clamp(19px,3vh,38px);padding:.75em 1.8em;font-weight:700}
-.steal-flash h1 {font:700 clamp(30px,min(5.5vw,9vh),108px)/1.05 var(--ui);letter-spacing:-.05em}
-.steal-flash em {color:#ffda82;font-style:normal}
-.steal-flash svg {width:clamp(95px,min(15vw,23vh),265px);margin-bottom:2vh;filter:drop-shadow(0 0 24px #ffac373b)}
 body[data-scene=gifts] #snow {width:100vw;height:100dvh}
-@media(max-aspect-ratio:6/5){.steal-stage{padding-top:27vh}}
-@media(prefers-reduced-motion:no-preference){
-  .steal-flash svg {animation:gift-swoop 3.5s both}
-  .steal-flash h1 {animation:steal-announce 3.5s both}
-  @keyframes gift-swoop {
-    0%{transform:translate(-28vw,2vh) rotate(-30deg) scale(.4);opacity:0}
-    10%{transform:translate(-10vw,-6vh) rotate(-8deg);opacity:1}
-    18%{transform:translateY(1vh) rotate(9deg) scale(1.1,.94)}
-    24%,84%{transform:rotate(-5deg)}
-    93%{opacity:1;transform:translate(9vw,-5vh) rotate(12deg)}
-    100%{opacity:0;transform:translate(29vw,3vh) rotate(30deg) scale(.5)}
-  }
-  @keyframes steal-announce {
-    0%,10%{opacity:0;transform:translateY(12px) scale(.86)}
-    19%{opacity:1;transform:scale(1.05)}
-    26%,92%{opacity:1;transform:scale(1)}
-    100%{opacity:0;transform:scale(.96)}
-  }
-}
-.steal-stage{width:min(42vw,800px);gap:3vh}
-.steal-form{display:grid;gap:14px;width:min(100%,460px);font-size:clamp(19px,2.7vh,32px);color:#fff0cc}
-.steal-form div{display:flex;align-items:center;gap:9px}
-.steal-form input{min-width:0;font-size:18px;background:#001f18d9}
-.steal-form .btn.gold{padding:15px 22px;font-size:18px}
-.steal-choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-height:26vh;overflow-y:auto;padding:4px;width:100%}
-.steal-choices button{display:flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere;border-radius:40px;border:1px solid #ffdf8959;background:#092b24d9;padding:6px 15px 6px 6px;font-size:17px}
-.steal-choices button:hover{background:#1a543a;border-color:#ffdb81}
-.steal-flash{min-width:0;width:100%}
-.steal-flash h1{font-size:clamp(28px,min(4.3vw,7vh),85px);line-height:1.1}
-.steal-flash strong{display:block;color:#ffdc82;font-size:1.35em;margin-bottom:.12em;overflow-wrap:anywhere}
-@media(max-aspect-ratio:6/5){.steal-stage{width:90vw}.steal-form .btn.gold{padding:15px;font-size:16px}}

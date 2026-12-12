@@ -35,6 +35,8 @@ for(const [i,socket] of sockets.entries()){
   assert.equal(join.room,'TEST');
   const id='b'+i;
   socket.recv({t:'joined',id,token:'token'+i});
+  practice.sync(state); // Display still has the roster from before this join.
+  assert.equal(practice.count,5);
   state.players.push({id,name:join.name,avatar:join.avatar});
 }
 practice.sync(state);

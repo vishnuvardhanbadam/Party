@@ -1,7 +1,7 @@
 (function () {
   const { esc, av, timer } = JJ;
   const P = (c, id) => JJ.player(c.players, id) || { name: '?', avatar: 'reindeer', id };
-  const LETTERS = 'ABCDEFGH';
+  const LETTERS = 'ABCDEFGHIJKLMNOP';
   const OPTC = ['c0', 'c1', 'c2', 'c3'], SH = ['▲', '◆', '●', '■'];
 
   // Original "Manager Moose" + sad printer + coffee machine + tree: the North Pole break room
@@ -34,19 +34,18 @@
       if (v.phase === 'reveal' && v.done && v.type === 'quiz') JJ.fireOnce('of-q' + v.round, () => {});
     },
     render(v, c) {
-      const hdr = `<div class="gtop"><div class="gname">🏢 The Holiday Office Party</div>${v.endsAt && v.phase !== 'reveal' ? timer(v.endsAt, v.total) : '<div style="flex:1"></div>'}${v.round ? `<span class="pill">${esc(v.typeNames[v.type] || '')} · ${v.round}/${v.rounds}</span>` : ''}</div>`;
+      const hdr = `<div class="gtop"><div class="gname">🏢 The Holiday Office Party</div>${v.endsAt && v.phase !== 'reveal' ? timer(v.endsAt, v.total) : '<div style="flex:1"></div>'}${v.round && v.type ? `<span class="pill">${esc(v.typeNames[v.type] || '')} · ${Math.min(v.round,v.rounds)}/${v.rounds}</span>` : ''}</div>`;
       const mooseBox = `<div class="moosebox" data-k="moose">${MOOSE}<div class="mbubble" data-k="mb">${esc(v.moose || '')}</div></div>`;
       const bg = `<div class="office-wrap">${ROOM}</div>`;
       if (v.phase === 'menu') {
         return `${bg}${hdr}<div class="middle"><div class="bigmsg">Manager Moose's Agenda</div><div class="submsg">Choose today's meeting format below ↓</div><div class="agenda">${v.controls.map((k) => `<button class="btn gold agbtn pop" data-host="hostInput" data-payload='${esc(JSON.stringify(k.send))}'>${esc(k.label)}</button>`).join('')}</div></div>${mooseBox}`;
       }
       if (v.phase === 'final') {
-        const top3 = v.ranking.slice(0, 3);
         return `${bg}${hdr}${JJ.win({ title: 'Employee of the Year!', sub: v.ranking.slice(0, 5).map((r) => `${esc(P(c, r.id).name)} ${r.pts}`).join(' · '), winners: v.winner, players: c.players, key: 'of-win' })}${mooseBox}`;
       }
       const board = (inner) => `<div class="board">${inner}</div>`;
       let body = '';
-      const prompt = v.type === 'likely' ? `Who's most likely to… <b>${esc(v.prompt)}</b>?` : esc(v.prompt);
+      const prompt = esc(v.prompt);
       if (v.phase === 'intro') body = `<div class="bigmsg pop">${esc(v.typeNames[v.type])}</div><div class="submsg">Round ${v.round} of ${v.rounds}</div>`;
       else if (v.phase === 'answer' || v.phase === 'vote') {
         const done = new Set(v.done);
@@ -55,18 +54,23 @@
         else if (v.type === 'quiz') body = board(`<div class="bq">${esc(v.prompt)}</div><div class="qopts">${v.opts.map((o, i) => `<div class="qo ${OPTC[i]}"><span>${SH[i]}</span>${esc(o)}</div>`).join('')}</div>${waiting}`);
         else body = board(`<div class="bq">${prompt}</div><div class="bq2">${v.type === 'memo' ? 'Write the funniest answer on your phone!' : v.type === 'likely' ? 'Tap a coworker on your phone!' : 'Answer on your phone — match the crowd!'}</div>${waiting}`);
       } else if (v.phase === 'reveal') {
-        if (v.type === 'feud') {
+        if (!v.steps) body = board(`<div class="bq">${prompt}</div><div class="bq2">No answers this time. Moving on…</div>`);
+        else if (v.type === 'feud') {
           body = board(`<div class="bq">${esc(v.prompt)}</div><div class="feud">${v.board.map((b, i) => `<div class="fslot ${b.shown ? 'shown' : ''}" data-k="f${i}"><span class="rk">${i + 1}</span>${b.shown ? `<span class="ft pop">${esc(b.label)}</span><span class="fv">${avs(c, b.ids, 'min(4vh,3.4vw)')}</span><b class="fc">${b.count}</b>` : '<span class="ft">?</span>'}</div>`).join('')}</div>${v.boardMore ? `<div class="bq2">+${v.boardMore} more unique answers</div>` : ''}`);
         } else if (v.type === 'likely') {
           const order = [1, 0, 2];
           body = board(`<div class="bq">${prompt}</div><div class="podium">${order.filter((i) => v.podium[i] || (i < 3 && v.total > i)).map((i) => { const p = v.podium[i]; return `<div class="pod p${i + 1} ${p && p.shown ? 'shown' : ''}" data-k="pod${i}"><div class="pa">${p && p.shown ? av(P(c, p.id).avatar, 'min(16vh,14vw)', i === 0 ? 'happy' : 'still') : '<div class="mystery">?</div>'}</div><div class="pb">${p && p.shown ? `<b>${esc(P(c, p.id).name)}</b><span>${p.n} vote${p.n === 1 ? '' : 's'}</span>` : ''}<em>${i + 1}</em></div></div>`; }).join('')}</div>${v.total === 0 ? '<div class="bq2">Nobody voted!</div>' : ''}`);
         } else if (v.type === 'quiz') {
-          body = board(`<div class="bq">${esc(v.prompt)}</div><div class="qopts">${v.opts.map((o, i) => `<div class="qo ${OPTC[i]} ${i === v.correct ? 'right' : 'wrong'}" data-k="q${i}"><span>${SH[i]}</span>${esc(o)}<div class="qv">${avs(c, v.dist[i])}</div></div>`).join('')}</div>`);
+          body = board(`<div class="bq">${esc(v.prompt)}</div><div class="qopts">${v.opts.map((o, i) => `<div class="qo ${OPTC[i]} ${i === v.correct ? 'right' : 'wrong'}" data-k="q${i}"><span>${SH[i]}</span>${esc(o)}<div class="qv">${avs(c, v.dist[i])}</div></div>`).join('')}</div>
+            <div class="quickest">${v.quickest ? `Fastest correct · ${esc(P(c,v.quickest.id).name)} in ${v.quickest.seconds.toFixed(1)}s` : 'Nobody got this one'}</div>`);
         } else {
-          body = board(`<div class="bq2">${esc(v.prompt)}</div><div class="memos rv">${v.memos.map((m, i) => `<div class="memo ${m.shown ? 'shown pop' : 'hid'} ${m.winner ? 'win' : ''}" data-k="mr${i}">${m.shown ? `${m.winner ? '👑 ' : ''}${esc(m.text)}<div class="mw">${av(P(c, m.id).avatar, 'min(5vh,4.4vw)', 'still')}<b>${esc(P(c, m.id).name)}</b><span>${m.voters.length} vote${m.voters.length === 1 ? '' : 's'} ${avs(c, m.voters, 'min(3.4vh,3vw)')}</span></div>` : '<i>?</i>'}</div>`).join('')}</div>${v.memosMore ? `<div class="bq2">+${v.memosMore} more</div>` : ''}`);
+          const winners = v.memos.filter(m=>m.winner);
+          const completed = winners.length===1 && /_{2,}/.test(v.prompt);
+          const memo = completed ? esc(v.prompt).replace(/_{2,}/,()=>`<mark>${esc(winners[0].text)}</mark>`) : prompt;
+          body = board(`<div class="bq2 signed-memo">${memo}</div><div class="memos rv">${v.memos.map((m, i) => `<div class="memo ${m.shown ? 'shown pop' : 'hid'} ${m.winner ? 'win' : ''}" data-k="mr${i}">${m.shown ? `${m.winner ? '👑 ' : ''}${esc(m.text)}<div class="mw">${av(P(c, m.id).avatar, 'min(5vh,4.4vw)', 'still')}<b>${esc(P(c, m.id).name)}</b><span>${m.count} vote${m.count === 1 ? '' : 's'}</span></div>` : '<i>?</i>'}</div>`).join('')}</div>${v.memosMore ? `<div class="bq2">+${v.memosMore} more</div>` : ''}`);
         }
       }
-      return `${bg}${hdr}<div class="middle ofmid">${body}</div>${mooseBox}`;
+      return `${bg}${hdr}<div class="middle ofmid${v.prompt.length>85?' long-copy':''}">${body}</div>${mooseBox}`;
     },
   };
 })();

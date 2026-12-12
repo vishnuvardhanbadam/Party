@@ -109,7 +109,12 @@
           const saved=JSON.parse(sessionStorage.getItem(key())||'[]');
           for (const seat of saved) if (roster.some(p=>p.id===seat.id && p.avatar===seat.avatar && p.name===seat.name)) start(seat);
         }
-        for (const b of clients.values()) if(b.seat.id && !roster.some(p=>p.id===b.seat.id)) drop(b);
+        // The bot's join acknowledgement can beat an earlier roster update
+        // on the display socket. Only drop a seat once the display has seen it.
+        for (const b of clients.values()) {
+          if (roster.some(p=>p.name===b.seat.name && p.avatar===b.seat.avatar)) b.listed=true;
+          else if (b.listed) drop(b);
+        }
       },
       add(count=1) {
         const used=[...roster,...[...clients.values()].map(b=>b.seat).filter(s=>!roster.some(p=>p.id===s.id))];

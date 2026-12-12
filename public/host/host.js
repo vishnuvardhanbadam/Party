@@ -15,6 +15,7 @@
   const icon = JJ.icon;
   const practice = JJ.practice(send, showToast, render);
   const scenes = JJ.sceneControls(send, render);
+  const setup = JJ.gameSetup(send);
   const access = JJ.hostAccess(stage,send);
   const deck=JJ.createDeck(send,()=>{
     if (H.st) syncMusic(H.st);
@@ -68,9 +69,9 @@
       <div class="shelf">${st.games.map((g,i) => `<button class="boxart" data-host="sel" data-i="${i}" aria-pressed="${i===H.sel}">
         ${JJ.cover(g.id)}<span class="caption"><small>${esc(g.tagline.split(' · ')[0])}</small>${esc(g.name)}</span></button>`).join('')}</div>
       <div class="synopsis"><div><strong>${esc(chosen.name)} <small>${chosen.min}–${chosen.max} players</small></strong>
-      <p>${esc(chosen.desc)}</p></div>${ready < chosen.min && st.players.length + chosen.min - ready <= 16
+      <p>${esc(chosen.desc)}</p></div><div class="game-actions">${setup.button(chosen)}${ready < chosen.min && st.players.length + chosen.min - ready <= 16
         ? `<button class="btn gold" data-host="addBot" data-count="${chosen.min-ready}">Add ${chosen.min-ready} bot${chosen.min-ready===1?'':'s'}</button>`
-        : `<button class="btn gold" data-host="start" data-game="${chosen.id}" ${reason?'disabled':''}>${reason || 'Start game ' + icon('arrow')}</button>`}</div></div>`;
+        : `<button class="btn gold" data-host="start" data-game="${chosen.id}" ${reason?'disabled':''}>${reason || 'Start game ' + icon('arrow')}</button>`}</div></div></div>`;
   }
   function scores(st) {
     return `<div class="scoreboard" data-k="scores">${JJ.standings(st)}
@@ -113,19 +114,11 @@
   function showToast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(showToast.t); showToast.t = setTimeout(() => el.classList.remove('show'), 3500); }
 
   // ---------- events ----------
-  stage.addEventListener('submit',e=>{
-    if(!e.target.matches('.steal-form'))return;
-    e.preventDefault();
-    const input=e.target.elements.stealer;
-    if(!input.value.trim()){input.value='';input.reportValidity();return;}
-    scenes.steal(input.value);
-  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-host]'); if (!t) return;
     const a = t.dataset.host;
     JJ.sound.unlock();
     switch (a) {
-      case 'steal': scenes.steal(t.dataset.name); break;
       case 'scenes': scenes.open(); break;
       case 'showQR': scenes.toggle(); break;
       case 'picking': send({ t: 'picking', on: true }); H.sel = 0; break;
@@ -143,7 +136,7 @@
       case 'lobby': send({ t: 'lobby' }); break;
       case 'scores': send({ t: 'scores' }); break;
       case 'newParty':
-        if (confirm('Remove everyone, clear scores and songs, and replace the guest code?')) {
+        if (confirm('Clear guests, gifts, scores and songs and replace the guest code? Game settings and question packs will stay.')) {
           H.info=null;
           send({t:'newParty'});
         }
@@ -155,7 +148,7 @@
     }
   });
   document.addEventListener('keydown', (e) => {
-    if (!access.ready || deck.expanded || document.querySelector('.music-panel[open]')) return;
+    if (!access.ready || deck.expanded || document.querySelector('dialog[open]')) return;
     if (e.target.tagName === 'INPUT') { if (e.key === 'Enter' && e.target.id === 'say') send({ t: 'hostInput', type: 'say', text: e.target.value }); return; }
     if (H.st?.mode === 'lobby' && scenes.key(e)) { e.preventDefault(); return; }
     if (H.st && H.st.mode === 'picking') {
@@ -178,6 +171,7 @@
     H.api = JJ.connect('?role=host', {
       message(m) {
         if(access.handle(m)) return;
+        if(m.t==='gameSetup')return setup.receive(m);
         if(m.t==='hostInfo'){ H.info=m.info; render(); return; }
         if(['phoneCode','phoneStatus','phoneAction'].includes(m.t))return phone.message(m);
         if(m.t==='deck')return deck(m);
@@ -188,6 +182,7 @@
           m.games = m.games.filter(g => g.id !== 'crush');
           m.games.sort((a,b) => JJ.order.indexOf(a.id) - JJ.order.indexOf(b.id));
           H.st = m;
+          setup.sync(m);
           scenes.sync(m);
           practice.sync(m);
           render();
@@ -195,6 +190,7 @@
         else if (m.t === 'g' && H.st && HG[H.st.gameId] && HG[H.st.gameId].onEvent) HG[H.st.gameId].onEvent(m);
       },
       close() {
+        setup.sync(null); scenes.hideGifts();
         H.st = null; phone.close(); access.close(); music(null); deck(null); if(H.info?.online) H.info=null;
         document.querySelector('.scene-picker')?.close();
         document.body.dataset.mode='signin';

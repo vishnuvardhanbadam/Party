@@ -85,7 +85,6 @@ body:has(#stage)[data-mode=game] .song-button {padding:10px;left:10px}
 .phone-link::before{content:'';display:block;width:9px;height:15px;border:1.7px solid;border-radius:3px;box-shadow:inset 0 -2px #ffe2a6}
 .phone-link[hidden]{display:none}
 .phone-paired .phone-link{color:#8affc8}
-.phone-paired :is(.steal-form,.steal-choices){display:none}
 .pair-phone{max-width:435px}
 .pair-body{display:grid;justify-items:center;gap:16px;text-align:center}
 .pair-body small{font-size:16px;line-height:1.45;overflow-wrap:anywhere}

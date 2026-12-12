@@ -20,8 +20,27 @@ function setPhase(s, name, ms) { s.phase = name; s.endsAt = ms ? Date.now() + ms
 const holder = (s) => s.turns[s.ti].holder;
 const teamOf = (s, id) => (s.teams.red.includes(id) ? 'red' : 'green');
 
-function nextWord(s) { s.word = s.next(); }
-function beginTurn(s) { s.got = []; s.passed = []; s.word = null; setPhase(s, 'ready', READY_MS); }
+function availableDecks(config) {
+  if (!config.items?.length) return DECKS;
+  const cards = [...new Set(config.items)];
+  const custom = { name: 'Our cards', emoji: '⭐', cards };
+  if (!config.mix) return { custom };
+  // A small uploaded pack would otherwise disappear in the hundreds of house cards.
+  return { custom: { ...custom, name: 'Our party mix', opening: cards, cards: [...new Set([...cards, ...DECKS.mixed.cards])] } };
+}
+function nextWord(s) {
+  s.word = s.next();
+  s.card++;
+}
+function beginTurn(s) {
+  s.got = []; s.passed = []; s.word = null; s.streak = 0; s.best = 0;
+  setPhase(s, 'ready', READY_MS);
+}
+function endTurn(ctx, s) {
+  s.word = null;
+  setPhase(s, 'turnend', END_MS);
+  ctx.sound('buzz');
+}
 function nextTurn(ctx, s) {
   s.ti++;
   if (s.ti >= s.turns.length) {
@@ -37,20 +56,20 @@ function nextTurn(ctx, s) {
 
 module.exports = {
   id: 'antler', name: 'Antler Up!', tagline: 'Heads-up charades · 3+ players', emoji: '🦌', icon: 'antlers',
-  desc: 'Phone on your forehead! Tilt down when they guess it, tilt up to pass. 60 seconds, teams alternate.', min: 3, max: 16,
-  decks: DECKS,
+  desc: 'Guess the word on your forehead while everyone helps. Tilt down for correct or up to pass. Three in a row earns a team bonus.', min: 3, max: 16,
+  decks: DECKS, templates: DECKS.office.cards,
 
-  init(ctx, players) {
+  init(ctx, players, config = {}) {
     const ids = shuffle(players.map((p) => p.id));
     const teams = { red: [], green: [] };
     ids.forEach((id, i) => teams[i % 2 ? 'green' : 'red'].push(id));
     const turns = [];
-    const rounds = Math.max(teams.red.length, teams.green.length);
-    for (let r = 0; r < rounds; r++) {
-      turns.push({ holder: teams.red[r % teams.red.length], team: 'red' });
-      if (teams.green.length) turns.push({ holder: teams.green[r % teams.green.length], team: 'green' });
+    const count = config.rounds || teams.red.length * 2;
+    for (let i = 0; i < count; i++) {
+      const team = i % 2 ? 'green' : 'red';
+      turns.push({ team, holder: teams[team][Math.floor(i / 2) % teams[team].length] });
     }
-    const s = { teams, turns, ti: 0, score: { red: 0, green: 0 }, deckId: null, names: Object.fromEntries(players.map((p) => [p.id, p.name])), got: [], passed: [], word: null, winner: null };
+    const s = { mime:!!config.mime, decks: availableDecks(config), card: 0, playMs: config.seconds * 1000 || PLAY_MS, teams, turns, ti: 0, score: { red: 0, green: 0 }, deckId: null, names: Object.fromEntries(players.map((p) => [p.id, p.name])), got: [], passed: [], word: null, winner: null };
     setPhase(s, 'deck');
     return s;
   },
@@ -60,21 +79,46 @@ module.exports = {
     if (!s.turns) return;
     if (s.phase === 'ready' && id === holder(s) && d.type === 'ready') { setPhase(s, 'countdown', COUNT_MS); }
     else if (s.phase === 'play' && id === holder(s) && (d.type === 'ok' || d.type === 'pass') && s.word) {
+      if (d.card !== undefined && d.card !== s.card) return;
       if (d.type === 'ok') {
         s.got.push(s.word); s.score[s.turns[s.ti].team]++;
         ctx.addScore(id, 10); s.teams[teamOf(s, id)].forEach((m) => m !== id && ctx.addScore(m, 5));
-        ctx.sound('ding');
-      } else s.passed.push(s.word);
-      nextWord(s);
+        s.streak++;
+        s.best = Math.max(s.best, s.streak);
+        const bonus = s.streak % 3 === 0;
+        if (bonus) s.teams[teamOf(s,id)].forEach(m => ctx.addScore(m, 5));
+        ctx.sound(bonus ? 'bells' : 'ding');
+      } else {
+        s.streak = 0;
+        s.passed.push(s.word);
+      }
+      // A tiny pack cannot be farmed indefinitely by tapping the same answer.
+      if (s.got.length + s.passed.length >= s.decks[s.deckId].cards.length) endTurn(ctx, s);
+      else nextWord(s);
     }
   },
 
   onHostInput(ctx, s, d) {
-    if (d.type === 'deck' && s.phase === 'deck' && DECKS[d.id]) {
-      s.deckId = d.id; s.next = deck(DECKS[d.id].cards); beginTurn(s);
+    if (d.type === 'deck' && s.phase === 'deck' && Object.hasOwn(s.decks,d.id)) {
+      s.deckId = d.id;
+      const cards = s.decks[d.id].cards;
+      // Give party cards the opening slot when a small upload is mixed in.
+      if (s.decks[d.id].opening) {
+        const opening = shuffle(s.decks[d.id].opening);
+        const rest = shuffle(cards.filter(card => !opening.includes(card)));
+        const mixed = [];
+        while (opening.length || rest.length) {
+          if (opening.length) mixed.push(opening.pop());
+          if (rest.length) mixed.push(rest.pop());
+        }
+        const cycle = deck(cards);
+        s.next = () => mixed.shift() || cycle();
+      } else s.next = deck(cards);
+      beginTurn(s);
     } else if (d.type === 'skip') {
-      if (s.phase === 'ready' || s.phase === 'countdown') setPhase(s, 'countdown', COUNT_MS);
-      else if (s.phase === 'play') setPhase(s, 'turnend', END_MS);
+      if (s.phase === 'ready') setPhase(s, 'countdown', COUNT_MS);
+      else if (s.phase === 'countdown') this.tick(ctx, s, s.endsAt);
+      else if (s.phase === 'play') endTurn(ctx, s);
       else if (s.phase === 'turnend') nextTurn(ctx, s);
     } else if (d.type === 'skipturn' && ['ready', 'countdown', 'play'].includes(s.phase)) { nextTurn(ctx, s); }
   },
@@ -82,35 +126,37 @@ module.exports = {
   tick(ctx, s, now) {
     if (!s.endsAt || now < s.endsAt) return;
     if (s.phase === 'ready') setPhase(s, 'countdown', COUNT_MS);
-    else if (s.phase === 'countdown') { nextWord(s); setPhase(s, 'play', PLAY_MS); ctx.sound('go'); }
-    else if (s.phase === 'play') { setPhase(s, 'turnend', END_MS); s.word = null; ctx.sound('buzz'); }
+    else if (s.phase === 'countdown') { nextWord(s); setPhase(s, 'play', s.playMs); ctx.sound('go'); }
+    else if (s.phase === 'play') endTurn(ctx, s);
     else if (s.phase === 'turnend') nextTurn(ctx, s);
   },
 
   hostView(ctx, s) {
-    const v = { phase: s.phase, endsAt: s.endsAt, total: s.total, teamInfo: TEAMS, controls: [], narratorBox: false };
+    const v = { mime:s.mime, phase: s.phase, endsAt: s.endsAt, total: s.total, teamInfo: TEAMS, controls: [], narratorBox: false };
     if (s.phase === 'deck') {
-      v.controls = Object.entries(DECKS).map(([id, d]) => ({ label: `${d.emoji} ${d.name}`, send: { type: 'deck', id }, big: true }));
-      v.decks = Object.entries(DECKS).map(([id, d]) => ({ id, name: d.name, emoji: d.emoji, count: d.cards.length }));
+      v.seconds = s.playMs/1000; v.turns = s.turns.length;
+      v.decks = Object.entries(s.decks).map(([id, d]) => ({ id, name: d.name, emoji: d.emoji, count: d.cards.length }));
       v.controls = [];
       return v;
     }
-    v.teams = s.teams; v.score = s.score; v.deck = DECKS[s.deckId] && { name: DECKS[s.deckId].name, emoji: DECKS[s.deckId].emoji };
+    v.teams = s.teams; v.score = s.score; v.deck = s.decks[s.deckId] && { name: s.decks[s.deckId].name, emoji: s.decks[s.deckId].emoji };
     if (s.phase === 'results') { v.winner = s.winner; return v; }
     v.holder = holder(s); v.team = s.turns[s.ti].team; v.turn = s.ti + 1; v.turns = s.turns.length;
     v.gotCount = s.got.length; v.passCount = s.passed.length;
-    v.controls = s.phase === 'turnend' ? [{ label: '⏭ Next turn', send: { type: 'skip' } }] : [{ label: '⏭ Skip', send: { type: 'skip' } }, { label: '🚫 Skip player', send: { type: 'skipturn' } }];
+    v.streak = s.streak; v.best = s.best; v.next = s.turns[s.ti + 1]?.holder;
+    v.controls = s.phase === 'turnend' ? [{ label: '⏭ Next turn', send: { type: 'skip' } }] : [{ label: s.phase === 'play' ? 'Finish turn' : 'Start now', send: { type: 'skip' } }, { label: '🚫 Skip player', send: { type: 'skipturn' } }];
     return v;
   },
 
   playerView(ctx, s, me) {
-    const v = { phase: s.phase };
+    if (![...s.teams.red,...s.teams.green].includes(me.id)) return { phase:'wait' };
+    const v = { mime:s.mime, phase: s.phase };
     if (s.phase === 'deck') return v;
     if (s.phase === 'results') return { phase: 'results', winner: s.winner, score: s.score, myTeam: teamOf(s, me.id), teamInfo: TEAMS };
     const h = holder(s), team = s.turns[s.ti].team;
     Object.assign(v, { holder: h, team, myTeam: teamOf(s, me.id), isHolder: me.id === h, endsAt: s.endsAt, total: s.total, score: s.score, teamInfo: TEAMS, gotCount: s.got.length });
-    if (s.phase === 'play') { if (me.id !== h) v.word = s.word; else v.word = s.word; }
-    if (s.phase === 'turnend') { v.got = s.got; v.passed = s.passed; }
+    if (s.phase === 'play') { v.word = s.word; v.card = s.card; v.streak = s.streak; }
+    if (s.phase === 'turnend') { v.got = s.got; v.passed = s.passed; v.best = s.best; }
     return v;
   },
 };

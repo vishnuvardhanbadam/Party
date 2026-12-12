@@ -1,0 +1,67 @@
+/* Shared game displays and phone controls. */
+.active-kicker {font-weight:700;font-size:clamp(14px,2.25vh,32px);color:#ffdd90;letter-spacing:.05em}
+.town-prompt {color:#fff1d4;font-size:clamp(24px,min(3.5vw,5vh),72px);font-weight:700;text-align:center;text-wrap:balance;line-height:1.14;max-width:78vw;overflow-wrap:anywhere}
+#app .town-prompt {max-width:100%;font-size:clamp(20px,5.6vw,36px)}
+#app [data-k=discuss]{justify-content:safe center}
+.case-notes {background:#0c183d;width:100%;border:1px solid #ffe9b355;border-radius:14px;padding:14px;color:#ffe4a8}
+.case-notes p {font-size:14px;color:white}
+.decks:has(> .deck:only-child){grid-template-columns:1fr}
+[data-game=antler] .decks>.deck {font-size:clamp(17px,3.2vh,42px);padding:3vh 2vw;border-radius:20px;border:1px solid #ffdc9277}
+[data-game=antler] .decks>.deck small {color:#ffdf91;font-size:.72em;opacity:1}
+[data-game=antler] .scorebug {gap:1.5em;color:#ffd68a;font-size:clamp(18px,3.3vh,42px)}
+.run-meter {display:flex;align-items:center;gap:6px;font-weight:600;font-size:clamp(14px,2vh,27px)}
+.run-meter i {display:block;border-radius:8px;width:1.45em;height:.56em;background:#ffffff39}
+.run-meter i:last-of-type {margin-right:6px}
+.run-meter .lit {background:#ffdd93;box-shadow:0 0 12px #ffdb8560}
+.holder .word {max-width:76%;padding:0 1vw;overflow-wrap:anywhere}
+.holder .word.long-card {font-size:min(9.5vmin,5vmax)}
+.holder .tz {width:14%;font-size:clamp(15px,4.6vmin,30px);font-weight:700}
+.holder .tz.l {color:#c1ffdb;background:#00a76a33}
+.holder .tz.r {color:#ffdfbc;background:#ce573830}
+.sketch-tools {gap:10px}
+.sketch-tools .timer {flex:none;width:100%}
+.sketch-subject {text-align:center;color:#ffe6ad;font-size:clamp(18px,5vw,28px);font-weight:700;overflow-wrap:anywhere}
+.sketch-tools .sw {padding:0;width:clamp(30px,10vw,50px);height:auto;aspect-ratio:1}
+.sketch-tools .sw.sel {transform:scale(1.05)}
+.sketch-actions {display:flex;gap:4px;flex:none}
+.sketch-actions button {border:1px solid #fff4;flex:1 1 auto;padding:0 5px;width:auto;min-width:0;height:44px;border-radius:12px;font-weight:600;color:white;background:#ffffff17;font-size:14px}
+.sketch-actions button[aria-pressed=true],.sketch-actions button.sel {background:#ffe5a2;color:#122348}
+.sketch-actions i {display:block;aspect-ratio:1;background:currentColor;border-radius:50%;margin:auto}
+.sketch-tools .canvaswrap {max-width:62vh;align-self:center}
+.mask-row.wide-mask {gap:.3vw;max-width:60vw}
+.mask-row.wide-mask .lt {height:4vh;line-height:4vh;width:1.52vw;font-size:min(2.5vh,1.65vw);border-bottom-width:2px}
+.mask-row.wide-mask .sp {width:1vw}
+#app .wide-mask {font-size:1.15rem;letter-spacing:.08em;overflow-wrap:anywhere}
+.sketch-answer {max-width:94%;font-size:clamp(26px,4.2vh,58px);overflow-wrap:anywhere}
+@media (max-height:660px) {
+ .sketch-tools .sub {display:none}
+ .sketch-tools {gap:7px}
+}
+
+/* Only the selected narrator's player view contains this script and role sheet. */
+.live-narrator {justify-content:center;flex-wrap:wrap;font-size:clamp(14px,2.3vh,28px)}
+.live-narrator b {color:#ffdd90}
+#app .storyteller {gap:9px;color:#f8f7ff}
+.storyteller header,.story-actions,.story-person {display:flex;align-items:center;gap:9px}
+.storyteller header {justify-content:space-between;font-size:14px;color:#ffdc92}
+.story-body {flex:1;display:block;padding:0 1px 9px;overflow-wrap:anywhere}
+.story-body h2 {margin:4px 0 12px;font-size:clamp(24px,7vw,36px);letter-spacing:-.025em}
+.story-body small {font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.story-cue,.story-private {border-radius:18px;padding:15px}
+.story-cue {background:#fff2ce;color:#231c34}
+.story-cue p {font:600 20px/1.32 Georgia,serif;margin:8px 0 0}
+.story-cue .timer {margin-top:14px;color:#241e38}
+.story-cue .timer .tbar {background:#37234e25}
+.story-cue .timer .tbar i {background:#71468a}
+.story-actions {margin-top:8px}
+.story-actions button {flex:1;padding:12px;background:#ffffff14;border:1px solid #ffffff35;border-radius:14px}
+.story-private {margin-top:12px;background:#0b1631;border:1px solid #c6d3ff44}
+.story-private small {color:#afc8ff}
+.story-private p {margin:8px 0;color:#e8ecff;font-size:15px}
+.story-person {margin-top:9px;border-top:1px solid #ffffff20;padding-top:9px;font-size:14px}
+.story-person b {flex:1;min-width:0}
+.story-person span {color:#ffdc92}
+.story-person.out {opacity:.6}
+.storyteller footer {flex:none;text-align:center}
+.storyteller footer p {color:#ffdd90;margin:0 auto 8px;font-size:14px;max-height:3.8em;overflow-y:auto;overflow-wrap:anywhere}
+.storyteller footer button {font-size:18px;padding:14px}

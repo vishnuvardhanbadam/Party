@@ -22,6 +22,10 @@ if (online && (!origin.startsWith('https://') || !process.env.PARTY_DB ||
 const authenticate = hostGate(process.env.HOST_PASSWORD, process.env.HOST_PASSWORD_HASH);
 const storage = require('./lib/storage')(process.env.PARTY_DB);
 const saved = storage.initial;
+const gifts = require('./public/shared/gifts');
+const packs = require('./public/shared/packs');
+const setups = storage.setups;
+let narrator = null; // A seat assignment is valid only in the current live room.
 const songs = songQueue(saved.songs);
 const playback = require('./lib/playback')(songs,send,saved.volume);
 const search = require('./lib/music-search');
@@ -74,6 +78,7 @@ const room = {
   mode: 'lobby', // lobby | picking | game | scores
   gameId: null,
   state: null,
+  gifts: saved.gifts || gifts.initial(),
   players: new Map((saved.players || []).map(p => [p.id, {...p, connected:false, ws:null}])),
   hosts: new Set(),
   toast: null,
@@ -101,14 +106,19 @@ const ctx = {
 };
 
 function startGame(id) {
+  if (typeof id!=='string'||!Object.hasOwn(GAMES,id)) return;
   const g = GAMES[id];
-  if (!Object.hasOwn(GAMES,id)) return;
-  const n = connected().length;
+  const config = {...setups[id]?.config};
+  if (id==='mafia' && narrator) {
+    if (!ctx.isConnected(narrator)) return toast('Reconnect the narrator or select a new one in Game settings.');
+    config.narrator=narrator;
+  }
+  const n = connected().length - (config.narrator ? 1 : 0);
   if (n < g.min) { toast(`${g.name} needs at least ${g.min} players`); return; }
   if (g.max && n > g.max) { toast(`${g.name} supports up to ${g.max} players`); return; }
   room.mode = 'game';
   room.gameId = id;
-  room.state = g.init(ctx, connected().map(pub));
+  room.state = g.init(ctx, connected().map(pub), config);
 }
 function endGame(to = 'scores') {
   room.mode = to; room.gameId = null; room.state = null;
@@ -117,14 +127,20 @@ function toast(text) { room.toast = { text, id: Date.now() }; }
 
 // ---------- views ----------
 function gameMeta() {
-  return Object.values(GAMES).map((g) => ({ id: g.id, name: g.name, tagline: g.tagline, desc: g.desc, min: g.min, max: g.max || 16, emoji: g.emoji, icon: g.icon }));
+  return Object.values(GAMES).map(g=>{
+    const entry=setups[g.id], config=entry?.config;
+    const extra=g.id==='mafia' && narrator ? 1 : 0;
+    return {id:g.id,name:g.name,tagline:g.tagline,desc:g.desc,min:g.min+extra,max:(g.max||16)+extra,
+      emoji:g.emoji,icon:g.icon,setup:{count:config?.items.length||0,revision:entry?.revision||0,
+        rounds:config?.rounds,mime:config?.mime,seconds:config?.seconds,grinches:config?.grinches,narrator:extra?narrator:null}};
+  });
 }
 function hostState() {
   const g = room.gameId && GAMES[room.gameId];
   return {
     t: 's', scene: room.scene, room: room.code, mode: room.mode, gameId: room.gameId,
     players: allPlayers().map(pub),
-    games: gameMeta(), songs: songs.items, playback: playback.view(),
+    games: gameMeta(), gifts:room.scene==='gifts' && room.mode==='lobby' ? room.gifts : undefined, songs: songs.items, playback: playback.view(),
     toast: room.toast,
     view: g ? g.hostView(ctx, room.state) : null,
   };
@@ -227,7 +243,7 @@ wss.on('connection', (ws, req) => {
   }
   ws.localPlayer = !online && ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
     && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(req.headers.host);
-  if (url.searchParams.get('role') === 'remote') return remote.connect(ws);
+  if (url.searchParams.get('role') === 'remote') return remote.connect(ws,setupMessage);
   if (url.searchParams.get('role') === 'speaker') {
     if(!ws.localPlayer) return ws.close(1008);
     playback.attach(ws);
@@ -267,12 +283,37 @@ function onHost(ws, revoke) {
       return ws.close();
     }
     if (['pairPhone','cancelPhone','unpairPhone','phoneState'].includes(m.t)) return remote.fromScreen(ws,m);
+    if (m.t==='getSetup'||m.t==='saveSetup') return setupMessage(ws,m);
     if (m.t==='deckReport') playback.report(ws,m);
     else if(m.t==='musicSearch') searchMusic(ws,m);
     else hostMsg(m);
     flush();
   });
   ws.on('close', () => room.hosts.delete(ws));
+}
+
+// Called only for the signed-in host or the authenticated paired phone.
+// Full prompt packs never ride along with player views or the game clock.
+function setupMessage(ws,m) {
+  const id=m.game;
+  if(typeof id!=='string'||!Object.hasOwn(GAMES,id))return;
+  const reply=data=>send(ws,{t:'gameSetup',game:id,request:m.request,...data});
+  if(room.mode==='game')return reply({error:'Finish the current game first.'});
+  const entry=setups[id]||{revision:0,config:{items:[]}};
+  if(m.t==='getSetup')return reply({...entry,templates:GAMES[id].templates,narrator:id==='mafia'?narrator:null});
+  if(m.revision!==entry.revision)return reply({error:'Settings changed on another screen. Reopen to load the latest version.'});
+  if(id==='mafia' && m.narrator && !connected().some(p=>p.id===m.narrator && !p.name.endsWith(' · Bot')))
+    return reply({error:'Choose a connected guest to narrate.'});
+  let config;
+  try { config=packs.validate(id,m.config); }
+  catch(e){return reply({error:e.message});}
+  const next={config,revision:entry.revision+1};
+  try { storage.saveSetup(id,next); }
+  catch {return reply({error:'Unable to store settings. Try again.'});}
+  setups[id]=next;
+  if(id==='mafia')narrator=m.narrator||null;
+  reply({saved:true});
+  flush();
 }
 
 function hostMsg(m) {
@@ -297,6 +338,13 @@ function hostMsg(m) {
     case 'lobby': endGame('lobby'); break;
     case 'scores': if (room.mode !== 'game') room.mode = room.mode === 'scores' ? 'lobby' : 'scores'; break;
     case 'end': if (room.mode === 'game') { const gg = g; if (gg && gg.onEnd) gg.onEnd(ctx, room.state); endGame('scores'); } break;
+    case 'gift': {
+      if (room.mode!=='lobby' || room.scene!=='gifts') break;
+      const result=gifts.apply(room.gifts,m,Date.now());
+      if(result.error)toast(result.error);
+      else room.gifts=result.state;
+      break;
+    }
     case 'newParty':
       if (!online || room.mode !== 'lobby') break;
       for (const p of room.players.values()) {
@@ -304,6 +352,8 @@ function hostMsg(m) {
         p.ws?.close();
       }
       room.players.clear();
+      room.gifts=gifts.initial();
+      narrator=null;
       room.hosts.forEach(h=>remote.fromScreen(h,{t:"unpairPhone"}));
       room.code = makeCode();
       room.scene = SCENES[0].id;
@@ -314,6 +364,7 @@ function hostMsg(m) {
     case 'resetScores': allPlayers().forEach((p) => (p.score = 0)); break;
     case 'kick': {
       const p = room.players.get(m.id);
+      if (p && p.id===narrator) narrator=null;
       if (p) { send(p.ws, { t: 'kicked' }); try { p.ws && p.ws.close(); } catch {} room.players.delete(p.id); }
       break;
     }

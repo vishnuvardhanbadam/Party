@@ -4,7 +4,7 @@ body.remote {height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;backgro
 #remote h2 {font-size:22px}
 #remote p {line-height:1.45;color:#c6d5ed}
 #remote .eyebrow {text-transform:uppercase;color:#ffda8d;font-size:11px;letter-spacing:.13em;font-weight:650;display:block;margin:0 0 5px}
-#remote .remote-head,.section-label,.remote .person,.remote .game-pick,.row-actions,#steal,#say{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#remote .remote-head,.section-label,.remote .person,.remote .game-pick,.row-actions,#say{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .disconnect {font-size:14px;color:#d5e3f7;padding:12px 0 12px 6px}
 .on-screen {margin:20px 0;padding:20px;border-radius:22px;background:linear-gradient(95deg,#101936,#101936b3 62%,#11182b44),url(/assets/christmas-night.webp) right center/cover;border:1px solid #ffda8d44}
 .on-screen>div {color:#c3d3ea;font-size:14px;display:flex;align-items:center;gap:7px}
@@ -28,15 +28,13 @@ body.remote {height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;backgro
 .row-actions{margin:18px 0;align-items:stretch}
 .row-actions button{flex:1}
 .stack {display:grid;gap:11px}
-.remote .game,.remote .person,.announce {background:#142442;border:1px solid #ffffff1a;border-radius:18px;padding:12px;min-width:0}
+.remote .game,.remote .person {background:#142442;border:1px solid #ffffff1a;border-radius:18px;padding:12px;min-width:0}
 .remote .game-pick {width:100%;text-align:left;gap:14px}
 .remote .game-pick[aria-pressed=true]{color:#ffdc99}
 .game-pick .poster {width:54px;border-radius:12px;flex:none}
 .game-pick span:nth-child(2),.remote .person>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
 .game-pick small,.remote .person small{display:block;color:#bdcfe5;margin-top:4px}
 .remote .game .btn{width:100%}
-.remote .announce{padding:17px}
-.remote .announce h2{margin-bottom:12px}
 .chips {display:flex;flex-wrap:wrap;gap:8px}
 .chips:not(:empty){margin-top:15px}
 .remote .song-button {left:50%;transform:translateX(-50%);padding:15px 34px;font-size:17px;border:1px solid #efc77a88;background:#162847;box-shadow:0 6px 40px #0009}

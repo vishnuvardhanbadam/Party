@@ -49,10 +49,10 @@
       const feed = (v.feed || []).slice(-9).map((f) => `<div class="fl ${f.kind}" data-k="f${f.id}">${av(P(c, f.who).avatar, 28, 'still')}<b>${esc(P(c, f.who).name)}</b> ${f.kind === 'correct' ? `<span class="ok">guessed it! +${f.pts}</span>` : esc(f.text)}</div>`).join('');
       const nsolved = Object.keys(v.solved).length;
       return `<div class="gtop"><div class="gname">⛄ Sketchy Snowman</div>${v.phase === 'draw' ? timer(v.endsAt, v.total) : '<div style="flex:1"></div>'}<span class="pill">Turn ${v.turn}/${v.turns}</span></div>
-        <div class="sk-main"><div class="sk-left"><div class="mask-row" data-k="mrow">${mask}</div>
+        <div class="sk-main"><div class="sk-left"><div class="mask-row ${v.mask?.length>15?'wide-mask':''}" data-k="mrow" >${mask}</div>
           <div class="paper" data-k="paper"><canvas id="hcanvas" data-k="hc" data-keep></canvas>
             ${v.phase === 'intro' ? `<div class="paper-ov pop" data-k="ov1">${av(dp.avatar, 'min(18vh,16vw)')}<div class="bigmsg" style="color:#2b1d1a">${esc(dp.name)} is drawing!</div>${timer(v.endsAt, v.total)}</div>` : ''}
-            ${v.phase === 'reveal' ? `<div class="paper-ov pop" data-k="ov2"><div class="submsg" style="color:#2b1d1a">The word was</div><div class="bigmsg" style="color:#c0283d">${esc(v.word)}</div><div class="submsg" style="color:#2b1d1a">${nsolved} guessed it</div></div>` : ''}</div></div>
+            ${v.phase === 'reveal' ? `<div class="paper-ov pop" data-k="ov2"><div class="submsg" style="color:#2b1d1a">The word was</div><div class="bigmsg sketch-answer" style="color:#c0283d">${esc(v.word)}</div><div class="submsg" style="color:#2b1d1a">${nsolved} guessed it</div></div>` : ''}</div></div>
           <div class="sk-right"><div class="drawer-chip">${av(dp.avatar, 56)}<div><small>Drawing</small><b>${esc(dp.name)}</b></div></div>
             <div class="gl">${v.guessers.map((id) => `<span class="gu ${v.solved[id] ? 'ok' : ''}" data-k="${id}">${av(P(c, id).avatar, 40, 'still')}${v.solved[id] ? '<i>✓</i>' : ''}</span>`).join('')}</div>
             <div class="feed">${feed}</div></div></div>`;

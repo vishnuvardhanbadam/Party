@@ -1,7 +1,7 @@
 'use strict';
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const listeners={},sent=[],root={addEventListener(k,fn){listeners[k]=fn;}},JJ={};
-const ctx={JJ,requestAnimationFrame(){},fetch:async()=>({json:async()=>({remote:true})}),window:{JJ},location:{hash:'#778899',host:'lan',pathname:'/remote.html',search:''},sessionStorage:{setItem(){},getItem(){},removeItem(){}},history:{replaceState(){}},document:{querySelector:()=>root}};
+const ctx={JJ,setTimeout,clearTimeout,requestAnimationFrame(){},fetch:async()=>({json:async()=>({remote:true})}),window:{JJ},location:{hash:'#778899',host:'lan',pathname:'/remote.html',search:''},sessionStorage:{setItem(){},getItem(){},removeItem(){}},history:{replaceState(){}},document:{querySelector:()=>root}};
 const back={},quick={},frames=[];
 const panel={hidden:true,append(el){frames.push(el);},querySelector:s=>s==='[data-controls]'?back:quick};
 ctx.window.addEventListener=(t,fn)=>{listeners[t]=fn;};
@@ -10,7 +10,7 @@ ctx.document.body={classList:{toggle(){}}};
 ctx.document.createElement=()=>({contentWindow:{},remove(){this.removed=true;}});
 root.querySelector=()=>null;
 ctx.document.querySelector=s=>s==='#host-seat'?panel:root;
-for(const name of ['shared/ui','shared/night','shared/scenes','host/host-seat'])vm.runInNewContext(fs.readFileSync('public/'+name+'.js','utf8'),ctx);
+for(const name of ['shared/ui','shared/night','shared/scenes','shared/gifts','host/host-seat'])vm.runInNewContext(fs.readFileSync('public/'+name+'.js','utf8'),ctx);
 let message,html;
 Object.assign(JJ,{connect:(role,handlers)=>{message=handlers.message;return {open:true,send:m=>sent.push(m)}},hostMusic:()=>()=>{},loadManifest:async()=>{},morph:(el,text)=>{html=text;}});
 vm.runInNewContext(fs.readFileSync('public/host/remote.js','utf8'),ctx);
@@ -19,7 +19,12 @@ setImmediate(()=>{
   const data={games:[{id:'beans',name:'Beans',min:3,max:16}],players:[],mode:'lobby',scene:'gifts',room:'TEST',playback:{},songs:[],controls:[]};
   function update(x){Object.assign(data,x);message({t:'phoneState',data:{...data}});}
   function tap(t,args){listeners.click({target:{closest:()=>({dataset:{do:t,...args}})}});}
-  update({});assert.match(html,/Who stole/);
+  update({});assert.match(html,/Record a steal/);
+  update({gifts:{revision:1,events:[{id:1,gift:'Mug',from:'',to:'Taylor',at:1}]}});
+  assert.match(html,/Steal Mug from Taylor/);
+  listeners.click({target:{closest:()=>({dataset:{gift:'undo'}})}});
+  assert.equal(sent.at(-1).action.action,'undo');
+  assert.equal(sent.at(-1).action.revision,1);
   assert.match(html,/Play as host/);
   tap('seat');
   assert.equal(panel.hidden,false);

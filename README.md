@@ -11,7 +11,7 @@ Set a private, randomly generated `HOST_PASSWORD` of at least 12 characters in t
 1. Sign in at `/host` on one device connected to the speakers. Keep the tab open. YouTube streams directly to this browser. Use **Start audio** if prompted.
 2. Guests scan the lobby QR, enter their name and pick a character. For manual entry, the paired phone shows the room code.
 3. Select **Phone remote** to pair one phone at `/remote.html`. Choose **Play as host** there to join with a private player screen. Guests and the remote can use separate networks.
-4. Use **New party** in the lobby to clear players, scores and songs, disconnect the phone and replace the guest code.
+4. Use **New party** in the lobby to clear players, scores, gifts and songs, disconnect the phone and replace the guest code.
 
 SQLite retains the current roster, reconnect tokens, scores, room code, scene, volume and song queue. On restart, sign in and pair the phone again. The app returns to the lobby. An unfinished round, private answers, votes and playback position are not saved.
 
@@ -56,7 +56,20 @@ Open **Scenes** in the host lobby or use number keys. **1** is Arrivals, **2** W
 
 ## White Elephant
 
-Choose **Scenes → White Elephant**. When someone takes a gift, tap their name or enter it and press **Announce**. The screen shows a short gift animation with their name, for example “Vish has used their one steal!” There’s no digital turn order or gift tracking.
+Choose **Scenes → White Elephant** on the host or paired remote. **Open a gift** adds a named gift and its owner. Select a gift to choose who stole it, or use **Record a steal** to enter a gift that was never logged. Choose someone from the roster or type a name. The display announces who took what from whom, and the table updates the current owner. **History** shows transfers. **Undo last** reverses one action. Clear the table before a new exchange. You can track up to 32 gifts and 100 actions per exchange.
+
+## Game settings and uploads
+
+Go to **Browse games** on the host or **Games** on the paired phone. Choose a game and open **Game settings** before starting it. Use the phone to keep questions and quiz answers off the TV. Set the timer and rounds, turns or role counts. Blank fields use the normal pace for that game.
+
+- Choose **Edit built-ins** for a starting collection, **Add prompt** to write one, or **Paste list** to add several. **Upload file** appends to the current draft. **Clear list** lets you start over.
+- TXT uses one prompt per line. CSV uses one `prompt` column. Download **Sample CSV** for a spreadsheet example. For Office, use `type,prompt,A,B,C,D,correct` with `quiz`, `feud`, `likely` or `memo`. For quizzes enter A through D as the correct choice. Put `___` where the missing phrase goes in a memo. Plain text becomes Office Feud prompts.
+- **Export JSON** downloads your question list for reuse. Import that file into the same game. JSON quiz answers are zero-based indices. Uploads allow up to 200 items and 160 KB per file, with a 96 KB limit on saved settings.
+- Custom questions replace the built-in list unless **Mix with built-in prompts** is checked. Use **Save settings** to apply your changes. The online server retains saved packs across restarts and new parties. **Reset defaults** followed by **Save settings** removes a game's custom pack.
+
+### Let someone narrate Mafia
+
+Ask the narrator to join as a guest, then select **Who Stole Christmas? → Game settings → Mafia narrator**. Pick their name and save. The narrator reads the highlighted script aloud, sees private roles and night actions, and advances each phase on their phone. Five to twelve other players receive roles. The narrator sits out of votes and scoring. The host can advance a phase or switch to automatic play if the narrator disconnects. Choose the narrator again after a restart or new party.
 
 ## Host picks and guest requests
 
@@ -79,12 +92,12 @@ Use **Songs** on the paired phone to approve or decline requests, play, pause, s
 
 | Game | Players | Notes |
 |---|---|---|
-| **Spill the Beans** | 3–16 | Five anonymous office votes. The host can skip a prompt. At least three votes and two picks for the same person are required to reveal a name. |
+| **Spill the Beans** | 3–16 | Five anonymous office votes by default. The host can skip a prompt. At least three votes and two picks for the same person are required to reveal a name. |
 | **Did You Really?** | 3–16 | The phone assigns a truth or bluff. Write a story without names, then guess which stories are real. At least two submissions are required. |
 | **Read the Room** | 3–16 | Answer yes or no, then estimate what percentage said yes. The nearest guesses win 100 points each if at least three people answer. |
 | 🎭 **Who Stole Christmas?** (Mafia) | 5–12 | Grinches (≈1 per 4 players), Elf Detective, Nurse Reindeer, Villagers. Roles go privately to phones. Night = dark host screen with heavy snow. Eliminated players become ghosts who send emoji reactions and can see everyone's role. The host has a timer (+30s / skip) and a narrator box with auto-generated narration plus a custom announcement field. |
-| 🦌 **Antler Up!** (Heads Up) | 3+ | Teams alternate turns, 60 seconds each. Holder puts the phone on their forehead (landscape; it auto-rotates the UI if the phone is in portrait). Tilt **down** = correct, tilt **up** = pass (DeviceOrientation, with the iOS permission prompt on the "I'm ready" tap; tap zones on the screen sides are the fallback). **Clue-givers see the word on their own phones; the host screen never shows it.** 6 decks × 40+ cards. |
-| ⛄ **Sketchy Snowman** (Pictionary) | 3+ | Drawer gets the word and draws on a phone canvas (4 colours, eraser, undo, clear). Strokes stream to the host screen live. Guesses are fuzzy-matched (typos, plurals, case); letter hints appear over time; faster guesses score more; 80-second turns. |
+| 🦌 **Antler Up!** (Heads Up) | 3+ | Teams alternate turns, 60 seconds each. Holder puts the phone on their forehead (landscape; it auto-rotates the UI if the phone is in portrait). Tilt **down** = correct, tilt **up** = pass (DeviceOrientation, with the iOS permission prompt on the "I'm ready" tap; tap zones on the screen sides are the fallback). **Clue-givers see the word on their own phones; the host screen never shows it.** Choose **Describe the word aloud** or **Silent charades** in Game settings. The guesser holds the phone facing out and calls out guesses. Other people describe the word without saying it or act it out silently. Each three-answer streak awards an extra five points per teammate. |
+| ⛄ **Sketchy Snowman** (Pictionary) | 3+ | Drawer gets the word and draws on a phone canvas (six colours, three brush widths, eraser, undo and clear). Strokes stream to the host screen live. Guesses are fuzzy-matched (typos, plurals, case); the drawer can swap once before drawing, and the host can add two hints; faster guesses score more; 80-second turns. |
 | 🏢 **The Holiday Office Party** | 3+ | Manager Moose runs it in a North Pole break room. Rounds: Office Feud (answers are grouped and revealed board-style), Who's Most Likely (podium), Office Quiz (faster = more points), Fill-in-the-Blank Memo (anonymous voting, authors revealed). 30+ prompts per round type in `lib/office-content.js`. |
 
 Spill the Beans, Did You Really? and Read the Room let anyone pass privately. Of these three, only Read the Room changes public scores. Start with a group that wants to play, and skip questions people are uncomfortable with. No individual ballots appear on the host screen. Friends may still infer answers in a small group. The local server processes choices in memory over unencrypted Wi-Fi. Use a trusted network and avoid sensitive material.
@@ -137,14 +150,14 @@ module.exports = {
 - Haptic vibration works on Android Chrome; iOS Safari doesn't expose the Vibration API, so iPhones get visual feedback only.
 - Tilt controls need a secure-ish context on some browsers: iOS Safari only exposes `DeviceOrientation` after the permission prompt (we ask on the "I'm ready" tap) and may require HTTPS on newer iOS versions. If tilt doesn't work, the on-screen ✅ / ⏭ side zones always do. Tilt has only been checked in code and with the on-screen fallback; please try it on your own phones before the party.
 - Host sound starts after the first click on the host page (browser autoplay rules).
-- State lives in memory; restarting the server ends the party.
+- An active round lives in memory and ends on restart. With `PARTY_DB` configured, the lobby, gift history, scores, songs and saved game settings survive.
 
 ## Layout
 
 ```
 server.js            HTTP + WebSocket server, room, players, broadcast loop
-games/*.js           game plug-ins (mafia, antler, sketchy, office)
-lib/                 helpers + office prompt banks
+games/*.js           all seven game plug-ins
+lib/                 storage, music, pairing and prompt banks
 public/host/         big-screen UI (+ games/)
 public/controller/   phone UI (+ games/)
 public/shared/       theme.css, DOM morph, snow, particles, confetti, synthesized sound

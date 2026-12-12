@@ -8,32 +8,47 @@
     room: 'What percentage said yes? Closest guesses get 100 points.'
   };
   function round(v) {
-    return v.phase === 'write' ? 'Confessions' : v.size === 1 ? 'One round' : `Round ${v.index + 1} / ${v.size}`;
+    const topic = v.cycles>1 ? `Topic ${v.cycle+1}/${v.cycles} · ` : '';
+    if (v.phase === 'write' || (v.cycles>1 && v.result?.empty)) return topic+'Confessions';
+    const name = v.phase==='guess' || v.result?.truth!==undefined ? 'Story' : 'Round';
+    return `${topic}${name} ${v.index + 1}/${v.size}`;
   }
   function prompt(v) {
-    if (v.phase === 'write') return `Tell us about ${esc(v.prompt)}.`;
+    if (v.phase === 'write') return /[?!.]$/.test(v.prompt) ? esc(v.prompt) : `Tell us about ${esc(v.prompt)}.`;
     return v.phase === 'guess' || v.result?.truth !== undefined ? `“${esc(v.prompt)}”` : esc(v.prompt);
   }
   function reveal(id, v, c) {
     const r = v.result;
     const name = pid => esc(c.players.find(p => p.id === pid)?.name || 'Former player');
     if (r.empty) return id === 'bluff' ? 'We need at least two stories. Secrets safe.' : 'Fewer than three votes. Lips sealed.';
+    const receipt = text=>`<div class="private-recap">${text}</div>`;
     if (id === 'bluff') {
-      const personal = v.correct === undefined ? '' : v.correct ? 'You called it. ' : 'They got you. ';
-      return `${personal}${r.truth ? 'True story' : 'Total bluff'} · ${r.fooled} of ${r.count} fooled`;
+      const feedback = v.myStory ? receipt(`You fooled ${r.fooled} of ${r.count} people.`)
+        : v.correct===undefined ? '' : receipt(`${v.correct?'You called it!':'They got you.'} · ${v.hits}/${v.tries} correct so far`);
+      return `${r.truth ? 'True story' : 'Total bluff'}<br><small>${r.count ? r.fooled+' of '+r.count+' fooled' : 'No guesses this time.'}</small>${feedback}`;
     }
     const names = r.winners.map(name).join(' & ');
-    if (id === 'room') return `${r.percent}% said yes<br><small>${names} · +100 ${r.distance ? '(' + r.distance + ' away)' : '(spot on)'}</small>`;
+    if (id === 'room') {
+      const delta = Math.abs(v.guess-r.percent);
+      const detail = v.guess===undefined ? '' : receipt(`Your guess was ${v.guess}% · ${delta ? delta+' point'+(delta===1?'':'s')+' off' : 'Spot on!'}`);
+      return `<div class="poll-split"><span>Yes ${r.percent}%</span><span>No ${100-r.percent}%</span></div>
+        <div class="poll-meter"><i style="width:${r.percent}%"></i>${v.guess!==undefined?`<b style="left:${v.guess}%"></b>`:''}</div>
+        <small>${names} · +100 ${r.distance ? '(' + r.distance + ' away)' : '(spot on)'}</small>${detail}`;
+    }
     if (!names) return 'Everyone picked someone different.';
-    return `${names}<br><small>${r.high} votes${r.winners.length > 1 ? ' each' : ''}</small>`;
+    const portraits = r.winners.map(pid=>c.players.find(p=>p.id===pid)).filter(Boolean)
+      .map(p=>av(p.avatar,'clamp(50px,8vh,110px)','happy')).join('');
+    const feedback = v.correct===undefined ? '' : receipt(`${v.correct?'You matched the room!':'You went your own way.'} · ${v.hits}/${v.tries} matches`);
+    return `<div class="roast-winners">${portraits}</div>${names}<br><small>${r.high} votes${r.winners.length > 1 ? ' each' : ''}</small>${feedback}`;
   }
   function host(id, v, c) {
     const game = c.st.games.find(g => g.id === id);
     return `<section class="broadcast" data-k="${id}-${v.turn}">
       <div class="broadcast-head">${JJ.cover(id)}<strong>${esc(game.name)}</strong><span>${round(v)}</span>${timer(v.endsAt,v.total)}</div>
-      <div class="onair"><h2 data-emoji>${prompt(v)}</h2>
+      <div class="onair${v.prompt.length>85?' long-copy':''}"><h2 data-emoji>${prompt(v)}</h2>
       ${v.result ? `<div class="outcome">${reveal(id,v,c)}</div>`
-        : `<p>${v.phase === 'write' ? 'Your phone will tell you whether to lie. Leave names out.' : instructions[id]}</p>`}
+        : `<p>${v.phase === 'write' ? 'Your phone will tell you whether to lie. Leave names out.' : instructions[id]}</p>
+        <div class="sealed-count" aria-live="polite"><span aria-hidden="true">${Array.from({length:v.eligible},(_,i)=>`<i class="${i<v.responded?'sealed':''}"></i>`).join('')}</span>${v.responded} / ${v.eligible} responded</div>`}
       </div></section>`;
   }
   function phone(id, v, c) {
@@ -43,7 +58,7 @@
     if (v.result) content = `<div class="outcome">${reveal(id,v,c)}</div>`;
     else if (v.spectator) content = 'You’re watching this one. Join the next game.';
     else if (v.author) content = 'That’s your story. Keep a straight face.';
-    else if (v.locked) content = 'All set. Watch the big screen.';
+    else if (v.locked) content = '<div class="private-recap">All set. Watch the big screen.</div>';
     else if (v.phase === 'write') content = `<form data-form='${data({})}'>
       <strong>${v.truth ? 'Tell the truth' : 'Make it up'}</strong><p>Shown without your name. Leave other names out, too.</p>
       <textarea class="field" required rows="4" maxlength="140" placeholder="I once…" aria-label="Your confession"></textarea>

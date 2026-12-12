@@ -35,9 +35,8 @@ function screen(host,state){
   const env={JJ,location:{hostname:'localhost'},document:{createElement:()=>({setAttribute(){}}),body:{append(){},classList:{contains:()=>false,toggle(){}}}}};
   vm.runInNewContext(fs.readFileSync('public/host/phone.js','utf8'),env);
   const H={st:state,info:{remote:true},sel:0};
-  const steals=[];
-  const ui=JJ.hostPhone({H,send:host.send,practice:{count:0},scenes:{steal:n=>steals.push(n)},render(){}});
-  return {ui,H,steals};
+  const ui=JJ.hostPhone({H,send:host.send,practice:{count:0},scenes:{},render(){}});
+  return {ui,H};
 }
 async function pair(display,extra){
   const phone=socket('remote',extra),other=socket('remote',extra);
@@ -70,7 +69,7 @@ async function run(){
   await host.read('hostAuth');host.send({t:'login',password});
   await host.read('hostReady');
   const first=await host.read('s');
-  const {H,ui,steals}=screen(host,first);
+  const {H,ui}=screen(host,first);
   const {phone,other,token,status}=await pair(host,0);
   ui.message(status);
   const data=(await phone.read('phoneState')).data;
@@ -84,8 +83,14 @@ async function run(){
   H.st=await host.read('s',s=>s.scene==='gifts');
   ui.sync();
   await phone.read('phoneState',m=>m.data.scene==='gifts');
-  await press(phone,{t:'steal',name:'Vish'});
-  assert.deepEqual(steals,['Vish']);
+  await press(phone,{t:'gift',action:'add',revision:0,gift:'Mug',owner:'Vish'});
+  H.st=await host.read('s',s=>s.gifts?.revision===1);
+  ui.sync();
+  await press(phone,{t:'gift',action:'steal',revision:1,id:1,who:'Alex'});
+  H.st=await host.read('s',s=>s.gifts?.revision===2);
+  ui.sync();
+  const event=(await phone.read('phoneState',m=>m.data.gifts?.revision===2)).data.gifts.events.at(-1);
+  assert.deepEqual([event.gift,event.from,event.to],['Mug','Vish','Alex']);
   await press(phone,{t:'pick',game:'mafia'});
   H.st=await host.read('s',m=>m.mode==='picking');
   assert.equal(H.st.games[H.sel].id,'mafia');
